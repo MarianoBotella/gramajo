@@ -7,6 +7,10 @@
 <title>Gramajo: qué cocinar con lo que tenés en la heladera</title>
 <meta name="description" content="Marcás lo que hay en casa y te muestra qué podés cocinar hoy, sin salir a comprar. 448 recetas con cantidades y paso a paso. Gratis y sin registrarse.">
 <link rel="canonical" href="https://gramajo.com.ar/">
+<link rel="icon" href="icono.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="icono-180.png">
+<link rel="manifest" href="gramajo.webmanifest">
+<meta name="theme-color" content="#A81F2D">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Gramajo">
 <meta property="og:locale" content="es_AR">
@@ -620,6 +624,11 @@ a.marca-n{color:inherit;text-decoration:none}
 .plato,.p-plato,.f-foto .plato,.r-plato{aspect-ratio:4/3}
 .p-plato{width:100%}
 .f-foto .plato{width:100%}
+/* Guardar en favoritas */
+.fav{display:inline-flex;align-items:center;gap:9px;min-height:44px;margin:18px 0 0;padding:8px 18px 9px 15px;border:2px solid var(--s1);border-radius:999px;background:transparent;color:var(--s1);font:700 16px/1.2 var(--f);cursor:pointer}
+.fav svg{width:19px;height:19px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linejoin:round}
+.fav[aria-pressed="true"]{background:var(--s1);color:#FFFAF4}
+.fav[aria-pressed="true"] svg{fill:currentColor}
 .r-plato{border-radius:14px}
 .r-plato img{transform:none}
 .receta{grid-template-columns:116px minmax(0,1fr)}
@@ -649,7 +658,7 @@ a.marca-n{color:inherit;text-decoration:none}
       <div class="m-txt">
         <h1 class="m-h1">Cociná con lo que <em>ya tenés</em> en la heladera.</h1>
         <p class="m-sub">Marcás lo que hay en casa y te muestra qué podés cocinar hoy, sin salir a comprar.</p>
-        <div class="m-acc"><a class="m-b1" href="#heladera">Abrir mi heladera</a><a class="m-b2" href="#recetas">Ver las <span data-n="recetas">448</span> recetas</a></div>
+        <div class="m-acc"><a class="m-b1" href="#heladera">Abrir mi heladera</a><a class="m-b2" href="recetas/">Ver las <span data-n="recetas">448</span> recetas</a></div>
       </div>
       <div class="m-prueba" id="m-prueba">
         <button type="button" class="m-habla" id="m-habla" aria-label="Que diga otra cosa"></button>
@@ -680,7 +689,7 @@ a.marca-n{color:inherit;text-decoration:none}
   </section>
   <section class="m-recetas" id="platos" aria-labelledby="m-platos-t">
     <div class="m-in">
-      <div class="m-cab"><div><p class="m-rot">Recetas</p><h2 class="m-h2" id="m-platos-t">Algunas de las <span data-n="recetas">448</span>.</h2></div><a class="m-b2" href="#recetas">Ver todas</a></div>
+      <div class="m-cab"><div><p class="m-rot">Recetas</p><h2 class="m-h2" id="m-platos-t">Algunas de las <span data-n="recetas">448</span>.</h2></div><a class="m-b2" href="recetas/">Ver todas</a></div>
       <div class="m-grilla" id="m-grilla"></div>
     </div>
   </section>
@@ -693,7 +702,7 @@ a.marca-n{color:inherit;text-decoration:none}
   <footer class="m-pie">
     <div class="m-in m-pie-in">
       <p><b>Gramajo</b>Tu lista queda guardada en este navegador. El crédito de cada foto está en su receta.</p>
-      <nav aria-label="Pie"><a href="#heladera">Mi heladera</a><a href="#recetas">Recetas</a><a href="#como">Cómo funciona</a></nav>
+      <nav aria-label="Pie"><a href="#heladera">Mi heladera</a><a href="recetas/">Todas las recetas</a><a href="#como">Cómo funciona</a></nav>
     </div>
   </footer>
 </section>
@@ -775,6 +784,7 @@ a.marca-n{color:inherit;text-decoration:none}
         <button type="button" class="chip" data-f="rapidas" aria-pressed="false">Hasta 20 min</button>
         <button type="button" class="chip" data-f="sincarne" aria-pressed="false">Sin carne</button>
         <button type="button" class="chip" data-f="dulces" aria-pressed="false">Dulces</button>
+        <button type="button" class="chip" data-f="favoritas" aria-pressed="false">Favoritas</button>
       </div>
       <label class="orden"><span class="versal">Ordenar por</span>
         <select id="orden">
@@ -2064,6 +2074,28 @@ const usa=function(r){
   });
   return u;
 };
+/* Favoritas: números de receta, guardados aparte de la heladera (vaciarla no las borra). */
+const CLAVE_FAV='gramajo-favoritas';
+const favoritas=function(){ try{ const a=JSON.parse(localStorage.getItem(CLAVE_FAV)||'[]'); return Array.isArray(a)?a:[]; }catch(e){ return []; } };
+const botonFav=function(n){ const si=favoritas().indexOf(n)>=0; return '<button type="button" class="fav" data-n="'+n+'" aria-pressed="'+si+'"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20.5C5 15.600 2.500 12 2.500 8.500a5 5 0 0 1 9.500-2.200 5 5 0 0 1 9.500 2.200C21.500 12 19 15.600 12 20.500z"/></svg><span>'+(si?'En favoritas':'Guardar en favoritas')+'</span></button>'; };
+function cambiarFav(n){
+  const a=favoritas(), i=a.indexOf(n);
+  if(i<0) a.push(n); else a.splice(i,1);
+  try{ localStorage.setItem(CLAVE_FAV,JSON.stringify(a)); }catch(e){}
+}
+/* Con una receta abierta, la pantalla no se apaga. El navegador la suelta al cambiar de pestaña y se vuelve a pedir. */
+let traba=null, pidiendo=false;
+function pantalla(){
+  const quiero=document.body.dataset.vista==='receta'&&!document.hidden;
+  if(!quiero){ if(traba){ traba.release().catch(function(){}); traba=null; } return; }
+  if(traba||pidiendo||!navigator.wakeLock) return;
+  pidiendo=true;
+  navigator.wakeLock.request('screen').then(function(w){
+    pidiendo=false; traba=w;
+    w.addEventListener('release',function(){ if(traba===w) traba=null; });
+    pantalla();
+  }).catch(function(){ pidiendo=false; });
+}
 function calcular(){
   return RECETAS.map(function(r){
     return {r:r, f:r.req.filter(function(x){return !hay(x);}), u:usa(r)};
@@ -2233,17 +2265,17 @@ function htmlReceta(x){
 }
 function pintarRecetas(L){
   const f=st.filtro;
-  const pasa=function(x){return f==='todas'||(f==='rapidas'&&x.r.t<=20)||(f==='sincarne'&&x.r.v&&!x.r.d)||(f==='dulces'&&x.r.d);};
+  const pasa=function(x){return f==='todas'||(f==='rapidas'&&x.r.t<=20)||(f==='sincarne'&&x.r.v&&!x.r.d)||(f==='dulces'&&x.r.d)||(favs&&favs.indexOf(x.r.i+1)>=0);};
   const ord=function(a,b){return ORDENES[st.orden](a,b)||a.r.n.localeCompare(b.r.n,'es');};
-  const vacia=!st.have.size;
+  const favs=f==='favoritas'?favoritas():null, vacia=!st.have.size||!!favs;
   /* Con la heladera vacía van todas juntas; con algo marcado, las que quedan lejos van plegadas al final. */
   const g=[0,1,2,3].map(function(k){return L.filter(function(x){return (vacia?k===0:(k===3?x.f.length>2:x.f.length===k))&&pasa(x);}).sort(ord);});
   let h='';
-  if(g[0].length) h+='<h3 class="grupo g0"><span>'+(vacia?'Todas las recetas':'Tenés todo')+'</span><span class="cuenta">'+g[0].length+'</span></h3><div class="pila">'+g[0].map(htmlReceta).join('')+'</div>';
+  if(g[0].length) h+='<h3 class="grupo g0"><span>'+(favs?'Tus favoritas':vacia?'Todas las recetas':'Tenés todo')+'</span><span class="cuenta">'+g[0].length+'</span></h3><div class="pila">'+g[0].map(htmlReceta).join('')+'</div>';
   if(g[1].length) h+='<h3 class="grupo g1"><span>Te falta un ingrediente</span><span class="cuenta">'+g[1].length+'</span></h3><div class="pila">'+g[1].map(htmlReceta).join('')+'</div>';
   if(g[2].length) h+='<details class="mas" id="mas"'+(st.mas?' open':'')+'><summary><span>Con dos ingredientes más</span><span class="cuenta">'+g[2].length+'</span></summary><div class="pila">'+g[2].map(htmlReceta).join('')+'</div></details>';
   if(g[3].length) h+='<details class="mas" id="resto"'+(st.resto?' open':'')+'><summary><span>El resto de las recetas</span><span class="cuenta">'+g[3].length+'</span></summary><div class="pila">'+g[3].map(htmlReceta).join('')+'</div></details>';
-  if(!h) h='<p class="vacio">'+(st.have.size?'Con este filtro no sale nada. Probá con Todas o sumá ingredientes.':'Todavía no marcaste nada en la heladera.')+'</p>';
+  if(!h) h='<p class="vacio">'+(favs?'Todavía no guardaste ninguna. Abrí una receta y tocá Guardar en favoritas.':st.have.size?'Con este filtro no sale nada. Probá con Todas o sumá ingredientes.':'Todavía no marcaste nada en la heladera.')+'</p>';
   $('lista').innerHTML=h;
   $('orden').value=st.orden;
   document.querySelectorAll('#filtros .chip').forEach(function(b){ b.setAttribute('aria-pressed',b.dataset.f===f?'true':'false'); });
@@ -2267,7 +2299,7 @@ function pintarFicha(r){
   };
   let izq='<header class="f-cab"><p class="p-ante"><span class="versal">Receta</span><span class="p-num">n.º '+(r.i+1)+'</span></p>'
     +'<h1 class="f-nombre" id="f-nombre" tabindex="-1">'+r.n+'</h1>'
-    +'<p class="f-meta"><span>'+dur(r.t)+'</span>'+(d?'<span>'+d.porc+'</span>':'')+'<span>'+(falta.length?'te falta '+enLista(falta):'tenés todo')+'</span></p></header>';
+    +'<p class="f-meta"><span>'+dur(r.t)+'</span>'+(d?'<span>'+d.porc+'</span>':'')+'<span>'+(falta.length?'te falta '+enLista(falta):'tenés todo')+'</span></p>'+botonFav(r.i+1)+'</header>';
   if(d&&d.foto) izq+='<figure class="f-foto">'+platoGrande(r)+'<figcaption>'+d.foto+'</figcaption></figure>';
   izq+='<section class="f-lleva"><h2 class="f-t">Lleva</h2><ul class="f-ing">'+r.req.map(fila(false)).join('')+'</ul>';
   const suma=r.opt.concat(r.mas.filter(function(id){return st.have.has(id);}));
@@ -2341,7 +2373,7 @@ function pintarInicio(){
   $('m-grilla').innerHTML=VIDRIERA.map(function(n){
     const r=RECETAS[n-1];
     return '<a class="m-r" href="#receta-'+n+'"><i style="'+enFoto(n)+'"></i><b>'+r.n+'</b><span>'+dur(r.t)+'</span></a>';
-  }).join('')+'<a class="m-r mas" href="#recetas"><i>+'+(RECETAS.length-VIDRIERA.length)+'</i><b>recetas más</b><span>Ver todas</span></a>';
+  }).join('')+'<a class="m-r mas" href="recetas/"><i>+'+(RECETAS.length-VIDRIERA.length)+'</i><b>recetas más</b><span>Ver todas</span></a>';
   /* Cierre */
   $('m-cierre-in').insertAdjacentHTML('afterbegin',mini.outerHTML);
 }
@@ -2375,6 +2407,8 @@ function ruta(inicio){
     const mismo=vuelta&&(vuelta.v===v||window.matchMedia('(min-width:940px)').matches);
     window.scrollTo(0,!porPestana&&mismo?vuelta.y:arriba);
   }
+  if(antes==='receta'&&!r&&st.filtro==='favoritas') pintarRecetas(calcular());
+  pantalla();
   if(!r&&antes!=='receta'&&v!==antes&&(v==='inicio'||antes==='inicio')&&inicio!==true) window.scrollTo(0,v==='inicio'?0:arribaDe(v));
   porPestana=false;
 }
@@ -2441,6 +2475,11 @@ function enlazar(){
       },0);
     });
   });
+  $('f-pag').addEventListener('click',function(e){
+    const b=e.target.closest('.fav'); if(!b) return;
+    const n=+b.dataset.n; cambiarFav(n); b.outerHTML=botonFav(n); $('f-pag').querySelector('.fav').focus({preventScroll:true});
+  });
+  document.addEventListener('visibilitychange',pantalla);
   window.addEventListener('hashchange',ruta);
 }
 
