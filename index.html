@@ -645,14 +645,127 @@ a.marca-n{color:inherit;text-decoration:none}
   #lista .pila{gap:36px 26px}
   .m-r{text-align:left}
 }
+
+/* ---------- Comunidad ---------- */
+.vista-n{display:none;padding-top:0}
+body[data-vista="comunidad"] #vista-comunidad,body[data-vista="publicar"] #vista-publicar,body[data-vista="moderar"] #vista-moderar,body[data-vista="legal"] #vista-legal{display:block}
+body:is([data-vista="comunidad"],[data-vista="publicar"],[data-vista="moderar"],[data-vista="legal"]) :is(#vista-heladera,#vista-recetas){display:none}
+.mesa .h-in{display:flex;align-items:baseline;justify-content:space-between;gap:20px}
+.mesa nav{display:none;gap:28px;font-size:17px;font-weight:500}
+.mesa nav a{color:inherit;text-decoration:none}
+.mesa nav a:hover,.mesa nav a[aria-current="page"]{text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:6px}
+.c-hero{background:var(--s1);color:var(--papel);padding:22px 0 36px}
+.c-hero h2{margin:0;font:400 clamp(40px,11.6vw,54px)/1 var(--t);letter-spacing:-.02em;text-wrap:balance}
+.c-hero p{margin:14px 0 22px;max-width:34em;font-size:18px;color:#FBD9CC}
+.c-hero .m-b1,.c-form .m-b1,.c-caja .m-b1,.res .m-b1{background:#FFC49B;color:var(--tinta);border:0;min-height:48px;padding:12px 24px 14px;font:700 17px/1.2 var(--f);text-decoration:none;cursor:pointer}
+.c-form .m-b1,.c-caja .m-b1,.res .m-b1{background:var(--s1);color:#FFFAF4}
+.c-cuerpo{padding-top:28px}
+.c-cuerpo .pila{margin-top:18px}
+.c-lista .pila{display:flex;flex-direction:column}
+.pill.gente{color:var(--s4);font-weight:700}
+.est{color:var(--s1);letter-spacing:.04em;white-space:nowrap}
+.est i{font-style:normal;color:#D9B99F}
+.c-aviso{margin:0 0 20px;padding:14px 18px 16px;border-radius:18px;background:var(--celeste);font-size:16.5px}
+.c-aviso.mal{background:#F9D3C6}
+/* Formulario */
+.c-form,.c-legal{max-width:760px;padding-top:30px}
+.c-form h2,.c-legal h2,#vista-moderar h2{margin:0 0 8px;font:400 clamp(40px,11vw,54px)/1.02 var(--t);letter-spacing:-.02em}
+.c-form>.bajada{margin:0 0 26px;color:var(--tinta-2)}
+.c-campo{margin:0 0 26px;padding:0;border:0;min-width:0}
+.c-campo>label,.c-campo>legend,.c-rot{display:block;margin:0 0 8px;padding:0;font:400 26px/1.1 var(--t);letter-spacing:-.01em}
+.c-ayuda{margin:-2px 0 10px;font-size:15.5px;color:var(--tinta-2)}
+.c-in{width:100%;min-height:52px;padding:12px 18px 13px;border:1.5px solid #D9B99F;border-radius:16px;background:#FFFAF4;color:var(--tinta);font-size:17px;line-height:1.4}
+textarea.c-in{display:block;resize:vertical;min-height:84px}
+.c-in:focus-visible{outline:3px solid var(--s3);outline-offset:1px}
+.c-in[aria-invalid="true"]{border-color:var(--s1);border-width:2px}
+.c-dos{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.c-foto{display:grid;place-items:center;width:100%;max-width:460px;aspect-ratio:4/3;padding:20px;border:2px dashed #C99F84;border-radius:24px;background:var(--fondo2) 50% 50%/cover no-repeat;text-align:center;font-weight:700;cursor:pointer}
+.c-foto.hay{border-style:solid;border-color:transparent;align-items:end;justify-items:start}
+.c-foto.hay span{padding:7px 14px 8px;border-radius:999px;background:#FFFAF4;font-size:15px}
+.c-foto:focus-within{outline:3px solid var(--s3);outline-offset:3px}
+.c-form .busca input{border:1.5px solid #D9B99F}
+.c-ings{list-style:none;margin:12px 0 0;padding:0}
+.c-ings li{display:grid;grid-template-columns:minmax(0,1fr) 40px;gap:6px 10px;align-items:center;padding:12px 0;border-bottom:1.5px solid var(--papel-2)}
+.c-ings b{font-size:17.5px}
+.c-ings .c-in{min-height:46px;padding:8px 14px 9px}
+.c-ings label{grid-column:1/3;display:flex;align-items:center;gap:9px;font-size:15.5px}
+.c-x{width:40px;height:40px;border-radius:50%;font-size:24px;line-height:1;color:var(--s1)}
+.c-pasos{list-style:none;counter-reset:cp;margin:0;padding:0;display:grid;gap:12px}
+.c-pasos li{counter-increment:cp;display:grid;grid-template-columns:30px minmax(0,1fr) 40px;gap:8px;align-items:start}
+.c-pasos li::before{content:counter(cp);font:400 32px/1.3 var(--t);color:var(--s1)}
+.c-tilde{display:flex;gap:11px;align-items:flex-start;margin:0 0 14px;font-size:16.5px;line-height:1.4}
+.c-tilde input,.c-ings input[type=checkbox]{flex:none;width:21px;height:21px;margin:1px 0 0;accent-color:var(--s1)}
+.c-form a,.c-legal a,.c-caja a,.res a{color:var(--s1)}
+.c-err{margin:8px 0 0;color:var(--s1);font-weight:700;font-size:15.5px}
+.c-err:empty{display:none}
+/* Reseñas */
+.res{padding:40px 22px calc(120px + env(safe-area-inset-bottom));background:var(--fondo)}
+.res-in{max-width:760px;margin:0 auto}
+.res h2{margin:0;font:400 35px/1.1 var(--t);letter-spacing:-.02em}
+.res-prom{margin:6px 0 22px;font-size:18px}
+.res-una{padding:16px 0 14px;border-top:1.5px solid var(--papel-2)}
+.res-una p{margin:0;overflow-wrap:anywhere}
+.res-una .quien{display:flex;flex-wrap:wrap;gap:2px 12px;align-items:baseline;margin-bottom:5px}
+.res-una time,.res-una .quien span:last-child{color:var(--tinta-2);font-size:15px}
+.res-una .btn.chico{font-size:14.5px;color:var(--tinta-2);margin-right:16px}
+.res-form{margin:0 0 26px;padding:20px 20px 22px;border-radius:24px;background:var(--fondo2)}
+.puntos{display:flex;gap:2px;margin:0 0 12px;padding:0;border:0}
+.puntos legend{padding:0;margin-bottom:4px;font-weight:700}
+.puntos label{position:relative;display:grid;place-items:center;width:46px;height:46px;font-size:36px;line-height:1;color:#D9B99F;cursor:pointer}
+.puntos input{position:absolute;opacity:0;inset:0;margin:0;cursor:pointer}
+.puntos label.on{color:var(--s1)}
+.puntos label:focus-within{outline:3px solid var(--s4);border-radius:12px}
+.res-form .m-b1{margin-top:14px}
+.f-dato{padding-bottom:30px}
+/* Entrar */
+.c-caja{width:min(430px,calc(100vw - 32px));padding:26px 24px 28px;border:0;border-radius:28px;background:var(--fondo);color:var(--tinta)}
+.c-caja::backdrop{background:rgba(52,16,26,.6)}
+.c-caja h2{margin:0 0 8px;font:400 36px/1.05 var(--t)}
+.c-caja p{margin:0 0 16px}
+.c-caja label{display:block;margin:0 0 14px;font-weight:700}
+.c-caja label .c-in{margin-top:6px;font-weight:400}
+.c-caja .btn.chico{margin-left:18px}
+/* Panel y textos legales */
+#vista-moderar{padding-top:30px}
+.mod{display:grid;gap:14px;padding:18px;margin-top:14px;border-radius:22px;background:var(--fondo2)}
+.mod img{width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:14px}
+.mod p{margin:0 0 10px;overflow-wrap:anywhere}
+.mod .p-acc{align-items:center}
+.c-legal h3{margin:28px 0 6px;font:400 26px/1.15 var(--t)}
+.c-legal p,.c-legal li{font-size:17px;line-height:1.55}
+.c-pie{margin:46px 0 0;font-size:15px;color:var(--tinta-2)}
+.c-pie a{color:inherit}
+@media (max-width:939.98px){.pestanas a{padding:8px 6px 9px}.pestanas a b{font-size:16px;white-space:nowrap}.pestanas a[aria-current="page"] b::before{display:none}}
+@media (min-width:940px){
+  .mesa nav{display:flex}
+  .c-hero{padding:34px 0 52px}
+  .c-hero h2{font-size:76px}
+  .c-lista .pila{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:36px 26px}
+  .c-lista .receta{display:block;padding:0}
+  .c-lista .r-plato{width:100%;border-radius:22px;margin-bottom:14px}
+  .c-ings li{grid-template-columns:minmax(0,1fr) 210px 150px 40px}
+  .c-ings label{grid-column:auto;order:0}
+  .c-ings .c-x{order:1}
+  .res{padding:56px 44px 80px}
+  .mod{grid-template-columns:220px minmax(0,1fr)}
+}
+textarea{font:inherit}
+.c-campo>label.c-foto{display:grid;margin:0;padding:20px;font:700 17px/1.3 var(--f);letter-spacing:0}
+.c-ings .c-in[data-cant]{grid-column:1/3}
+@media (min-width:940px){.c-ings .c-in[data-cant]{grid-column:auto}.c-ings .c-x{grid-column:4;grid-row:1}.c-ings .c-in[data-cant]{grid-row:1;grid-column:2}.c-ings label{grid-row:1;grid-column:3}}
+.c-chico{font-size:15px;color:var(--tinta-2)}
+#c-yo .btn.chico{display:inline-flex;min-height:36px;margin-left:16px;font-size:15px}
+#c-yo>.btn.chico:first-child{margin-left:0}
+.m-b1:disabled,.btn:disabled{opacity:.6;cursor:default}
 </style>
+<link rel="preconnect" href="https://fnvkielaqgjnwedzwrve.supabase.co" crossorigin>
 </head>
 <body data-vista="inicio">
 <section class="inicio" id="inicio" aria-label="Inicio">
   <div class="m-hero">
     <nav class="m-nav m-in" aria-label="Principal">
       <a class="m-logo" href="#inicio">Gramajo</a>
-      <div class="m-links"><a href="#como">Cómo funciona</a><a href="#platos">Recetas</a><a class="m-bt" href="#heladera">Abrir mi heladera</a></div>
+      <div class="m-links"><a href="#como">Cómo funciona</a><a href="#platos">Recetas</a><a href="#comunidad">Comunidad</a><a class="m-bt" href="#heladera">Abrir mi heladera</a></div>
     </nav>
     <div class="m-in m-hero-in">
       <div class="m-txt">
@@ -702,11 +815,11 @@ a.marca-n{color:inherit;text-decoration:none}
   <footer class="m-pie">
     <div class="m-in m-pie-in">
       <p><b>Gramajo</b>Tu lista queda guardada en este navegador. El crédito de cada foto está en su receta.</p>
-      <nav aria-label="Pie"><a href="#heladera">Mi heladera</a><a href="recetas/">Todas las recetas</a><a href="#como">Cómo funciona</a></nav>
+      <nav aria-label="Pie"><a href="#heladera">Mi heladera</a><a href="recetas/">Todas las recetas</a><a href="#comunidad">Comunidad</a><a href="#como">Cómo funciona</a></nav>
     </div>
   </footer>
 </section>
-<header class="mesa"><div class="h-in"><a class="m-logo" href="#inicio">Gramajo</a></div></header>
+<header class="mesa"><div class="h-in"><a class="m-logo" href="#inicio">Gramajo</a><nav aria-label="Secciones de arriba"><a href="#heladera">Mi heladera</a><a href="#recetas">Qué sale</a><a href="#comunidad" id="nav-com">Comunidad</a></nav></div></header>
 <article class="ficha" id="ficha" aria-labelledby="f-nombre">
   <div class="f-barra"><a class="f-volver" id="f-volver" href="#recetas">‹ Volver</a><span class="marca-n" aria-hidden="true">Gramajo</span></div>
   <div class="f-pag" id="f-pag"></div>
@@ -797,14 +910,23 @@ a.marca-n{color:inherit;text-decoration:none}
       <div id="lista"></div>
       <p class="total" id="total"></p>
     </section>
+    <section class="vista-n" id="vista-comunidad" aria-labelledby="t-com">
+      <div class="c-hero"><div class="h-in"><h2 id="t-com" tabindex="-1">Lo que cocina la gente</h2><p>Recetas que subieron otros. Si marcaste cosas en tu heladera, también salen entre las que podés hacer hoy.</p><a class="m-b1" href="#publicar">Publicar una receta</a></div></div>
+      <div class="h-in c-cuerpo"><div class="filtros" id="c-filtros" role="group" aria-label="Ordenar recetas de la comunidad"></div><div class="c-lista" id="c-lista"></div><p class="c-pie" id="c-yo"></p><p class="c-err" id="c-yo-err" role="alert"></p><p class="c-pie" style="margin-top:14px"><a href="#terminos">Términos</a> · <a href="#privacidad">Privacidad</a></p></div>
+    </section>
+    <section class="vista-n h-in c-form" id="vista-publicar" aria-labelledby="t-pub"></section>
+    <section class="vista-n h-in" id="vista-moderar" aria-labelledby="t-mod"></section>
+    <section class="vista-n h-in c-legal" id="vista-legal"></section>
   </main>
 
   <nav class="pestanas" aria-label="Secciones">
     <a href="#heladera" id="tab-heladera" aria-current="page"><b>Mi heladera</b><span id="n-tengo"></span></a>
     <a href="#recetas" id="tab-recetas"><b>Qué sale</b><span id="n-salen"></span></a>
+    <a href="#comunidad" id="tab-comunidad"><b>Comunidad</b><span id="n-com"></span></a>
   </nav>
 </div>
 
+<dialog class="c-caja" id="c-entrar" aria-labelledby="t-entrar"><h2 id="t-entrar">Entrá con tu mail</h2><p id="c-entrar-p"></p><form id="c-entrar-f" novalidate><label id="c-entrar-l">Mail<input class="c-in" id="c-dato" autocapitalize="off" spellcheck="false"></label><p class="c-err" id="c-entrar-err" role="alert"></p><p class="c-chico" id="c-entrar-t">Al entrar aceptás los <a href="#terminos" target="_blank">términos</a> y la <a href="#privacidad" target="_blank">política de privacidad</a>.</p><button type="submit" class="m-b1" id="c-entrar-b">Mandame el código</button><button type="button" class="btn chico" id="c-cancelar">Cancelar</button><p class="c-chico" id="c-entrar-o" hidden><button type="button" class="btn chico">Usar otro mail o pedir otro código</button></p></form></dialog>
 <script>
 (function(){
 'use strict';
@@ -2097,7 +2219,7 @@ function pantalla(){
   }).catch(function(){ pidiendo=false; });
 }
 function calcular(){
-  return RECETAS.map(function(r){
+  return RECETAS.concat(GENTE()).map(function(r){
     return {r:r, f:r.req.filter(function(x){return !hay(x);}), u:usa(r)};
   });
 }
@@ -2193,9 +2315,9 @@ function pintarVeredicto(L,animar){
     if(st.have.size>=28) gesto='llena';
   }
   actual=x?x.r:null;
-  let h=(actual?'<a class="plato p-plato" href="#receta-'+(actual.i+1)+'" tabindex="-1" aria-hidden="true" style="'+enFoto(actual.i+1)+'"></a>':'')+'<div class="p-txt"><p class="p-ante"><span class="versal">'+ante+'</span>'+(actual?'<span class="p-num">n.º '+(actual.i+1)+'</span>':'')+'</p>'
+  let h=(actual?'<a class="plato p-plato" href="'+enlace(actual)+'" tabindex="-1" aria-hidden="true" style="background-image:url('+fotoR(actual)+')"></a>':'')+'<div class="p-txt"><p class="p-ante"><span class="versal">'+ante+'</span>'+(actual?'<span class="p-num">'+(actual.c?'de '+actual.a:'n.º '+(actual.i+1))+'</span>':'')+'</p>'
     +'<h1 class="p-nombre">'+nombre+'</h1><p class="p-meta">'+meta+'</p>';
-  if(actual) h+='<div class="p-acc"><a class="btn lleno" href="#receta-'+(actual.i+1)+'">Cómo se hace ›</a>'+(k.c.length>1?'<button type="button" class="btn" data-acc="otra">Otra ›</button>':'')+'</div>';
+  if(actual) h+='<div class="p-acc"><a class="btn lleno" href="'+enlace(actual)+'">Cómo se hace ›</a>'+(k.c.length>1?'<button type="button" class="btn" data-acc="otra">Otra ›</button>':'')+'</div>';
   h+='</div>';
   $('hoy').hidden=!st.have.size;
   const nueva=(actual?actual.i:'-')+'|'+ante;
@@ -2261,11 +2383,12 @@ function htmlReceta(x){
   let notas=st.have.size&&x.f.length?'<span class="pill falta">'+(x.f.length===1?'Falta ':'Faltan ')+enLista(x.f)+'</span>':'';
   if(x.u.length) notas+='<span class="pill usa">Usa '+enLista(x.u)+'</span>';
   const dato=(st.orden==='mas'||st.orden==='menos'?r.req.length+' ingr. · ':'')+dur(r.t);
-  return '<a class="receta" href="#receta-'+(r.i+1)+'"><span class="r-plato"><img src="fotos/chicas/'+('00'+(r.i+1)).slice(-3)+'.jpg" alt="" loading="lazy" decoding="async"></span><span class="r-txt"><span class="r-n">'+r.n+'</span><span class="r-m">'+dato+'</span>'+(notas?'<span class="r-e">'+notas+'</span>':'')+'</span></a>';
+  notas=pillGente(r)+notas;
+  return '<a class="receta" href="'+enlace(r)+'"><span class="r-plato"><img src="'+fotoR(r,true)+'" alt="" loading="lazy" decoding="async"></span><span class="r-txt"><span class="r-n">'+r.n+'</span><span class="r-m">'+dato+'</span>'+(notas?'<span class="r-e">'+notas+'</span>':'')+'</span></a>';
 }
 function pintarRecetas(L){
   const f=st.filtro;
-  const pasa=function(x){return f==='todas'||(f==='rapidas'&&x.r.t<=20)||(f==='sincarne'&&x.r.v&&!x.r.d)||(f==='dulces'&&x.r.d)||(favs&&favs.indexOf(x.r.i+1)>=0);};
+  const pasa=function(x){return f==='todas'||(f==='rapidas'&&x.r.t<=20)||(f==='sincarne'&&x.r.v&&!x.r.d)||(f==='dulces'&&x.r.d)||(favs&&favs.indexOf(claveDe(x.r))>=0);};
   const ord=function(a,b){return ORDENES[st.orden](a,b)||a.r.n.localeCompare(b.r.n,'es');};
   const favs=f==='favoritas'?favoritas():null, vacia=!st.have.size||!!favs;
   /* Con la heladera vacía van todas juntas; con algo marcado, las que quedan lejos van plegadas al final. */
@@ -2281,15 +2404,15 @@ function pintarRecetas(L){
   document.querySelectorAll('#filtros .chip').forEach(function(b){ b.setAttribute('aria-pressed',b.dataset.f===f?'true':'false'); });
   const enteras=L.filter(function(x){return !x.f.length;}).length, casi=L.filter(function(x){return x.f.length===1;}).length;
   $('resumen').innerHTML=st.have.size?'Con lo que hay salen <b>'+enteras+'</b> enteras. Con un ingrediente más, otras <b>'+casi+'</b>.':'Marcá lo que tenés en la heladera y te muestro cuáles podés hacer.';
-  $('total').textContent=RECETAS.length+' recetas caseras cargadas.';
+  $('total').textContent=RECETAS.length+(GENTE().length?' recetas de Gramajo y '+GENTE().length+' de la comunidad.':' recetas caseras cargadas.'); $('n-com').textContent=S.estado==='ok'?GENTE().length+(GENTE().length===1?' receta':' recetas'):'De la gente';
   $('n-tengo').textContent=st.have.size+(st.have.size===1?' cosa':' cosas');
   $('n-salen').textContent=enteras+(enteras===1?' receta':' recetas');
 }
 
 /* ---------- La receta en su página ---------- */
-const platoGrande=function(r){ return '<span class="plato" role="img" aria-label="'+r.n+', el plato servido" style="'+enFoto(r.i+1)+'"></span>'; };
+const platoGrande=function(r){ return '<span class="plato" role="img" aria-label="'+r.n+', el plato servido" style="background-image:url('+fotoR(r)+')"></span>'; };
 function pintarFicha(r){
-  const d=DETALLE[r.n]||null;
+  const d=r.c?r.det:DETALLE[r.n]||null;
   const falta=r.req.filter(function(id){return !hay(id);});
   const fila=function(opcional){
     return function(id){
@@ -2297,9 +2420,9 @@ function pintarFicha(r){
       return '<li class="'+(si?'si':'no')+'"><span class="f-in">'+ING[id].l+(si||opcional?'':'<span class="f-falta">te falta</span>')+'</span>'+(c?'<span class="r-l" aria-hidden="true"></span><span class="f-ca">'+c+'</span>':'')+'</li>';
     };
   };
-  let izq='<header class="f-cab"><p class="p-ante"><span class="versal">Receta</span><span class="p-num">n.º '+(r.i+1)+'</span></p>'
+  let izq='<header class="f-cab"><p class="p-ante"><span class="versal">'+(r.c?'De la comunidad':'Receta')+'</span><span class="p-num">'+(r.c?'por '+r.a:'n.º '+(r.i+1))+'</span></p>'
     +'<h1 class="f-nombre" id="f-nombre" tabindex="-1">'+r.n+'</h1>'
-    +'<p class="f-meta"><span>'+dur(r.t)+'</span>'+(d?'<span>'+d.porc+'</span>':'')+'<span>'+(falta.length?'te falta '+enLista(falta):'tenés todo')+'</span></p>'+botonFav(r.i+1)+'</header>';
+    +'<p class="f-meta"><span>'+dur(r.t)+'</span>'+(d?'<span>'+d.porc+'</span>':'')+'<span>'+(falta.length?'te falta '+enLista(falta):'tenés todo')+'</span></p>'+botonFav(claveDe(r))+'</header>';
   if(d&&d.foto) izq+='<figure class="f-foto">'+platoGrande(r)+'<figcaption>'+d.foto+'</figcaption></figure>';
   izq+='<section class="f-lleva"><h2 class="f-t">Lleva</h2><ul class="f-ing">'+r.req.map(fila(false)).join('')+'</ul>';
   const suma=r.opt.concat(r.mas.filter(function(id){return st.have.has(id);}));
@@ -2312,7 +2435,8 @@ function pintarFicha(r){
     mini.removeAttribute('id'); mini.setAttribute('class','bicho'); mini.setAttribute('data-gesto','feliz');
     der+='<aside class="f-dato" aria-label="Dato de la heladera">'+mini.outerHTML+'<p>'+d.dato+'</p></aside>';
   }
-  $('f-pag').innerHTML='<div class="f-izq">'+izq+'</div><div class="f-der">'+der+'</div>';
+  $('f-pag').innerHTML='<div class="f-izq">'+izq+'</div><div class="f-der">'+der+'</div>'+htmlRes(r);
+  traerRes(r);
 }
 
 /* ---------- Inicio ---------- */
@@ -2387,19 +2511,426 @@ function cambio(fn){
   st.previo=null; fn(); st.vi=0; guardar(); pintar(true);
 }
 
+const LEGAL={
+terminos:`<h2 tabindex="-1">Términos</h2><p>Borrador para revisar. Última actualización: 24/12/2026.</p>
+<h3>Qué es Gramajo</h3><p>Una página gratuita para encontrar recetas con lo que tenés en casa. Mirar y cocinar no pide cuenta. Publicar y reseñar, sí. Para tener cuenta hay que ser mayor de 18 años o contar con el permiso de un adulto a cargo.</p>
+<h3>Lo que publicás</h3><p>Sigue siendo tuyo. Al publicarlo nos das permiso, gratis y sin exclusividad, para mostrarlo en Gramajo y para difundir la página con tu nombre al lado. Subí solo textos y fotos tuyos o que tengas permiso para usar. Podés borrar tu receta, tu reseña o tu cuenta entera cuando quieras.</p>
+<h3>Las recetas salen directo</h3><p>No las revisamos antes de que se publiquen. Podemos borrar la que no sea una receta, use fotos ajenas sin permiso o no respete estos términos.</p>
+<h3>Las reseñas son libres</h3><p>Salen directo y no se borran por ser duras o mal habladas. Cada una es opinión de quien la escribe, no de Gramajo. Sí se borran la publicidad, los datos personales de otros, las amenazas y lo que la ley no permite.</p>
+<h3>Cocinás bajo tu criterio</h3><p>Las recetas de la comunidad las escriben usuarios y no las probamos. Si tenés alergias, celiaquía u otra condición, revisá cada ingrediente antes de cocinar.</p>
+<h3>Denuncias</h3><p>Cada receta y cada reseña tiene un botón para denunciar. Si alguien subió algo tuyo sin permiso, escribinos a <a href="mailto:marianbotella029@gmail.com">marianbotella029@gmail.com</a>.</p>
+<h3>Ley aplicable</h3><p>Rigen las leyes de la República Argentina.</p>`,
+privacidad:`<h2 tabindex="-1">Privacidad</h2><p>Borrador para revisar. Última actualización: 24/12/2026.</p>
+<h3>Quién guarda tus datos</h3><p>Mariano Botella, Las Heras 2914, Ciudad Autónoma de Buenos Aires, <a href="mailto:marianbotella029@gmail.com">marianbotella029@gmail.com</a>.</p>
+<h3>Si no tenés cuenta</h3><p>Tu heladera y tus favoritas quedan en tu navegador. No nos llegan.</p>
+<h3>Si tenés cuenta</h3><p>Guardamos tu mail, el nombre que elegiste, tus recetas, fotos y reseñas. El mail se usa para que entres y para avisarte sobre lo que publicaste. No se muestra ni se vende. Tu nombre, tus recetas y tus reseñas son públicos. Darnos estos datos es voluntario, pero sin ellos no podés publicar.</p>
+<h3>Dónde se guardan</h3><p>En servidores de Supabase en Estados Unidos: ahí están las cuentas, las recetas, las fotos y las reseñas. Los mails con el código para entrar los manda Resend. La página está alojada en GitHub y las letras vienen de Fontshare. Esos servicios registran datos técnicos de cada visita, como la dirección IP.</p>
+<h3>Tus derechos</h3><p>Podés borrar tu cuenta desde la sección Comunidad, y con ella se borran tu mail, tus recetas, tus fotos y tus reseñas. También podés pedir ver, corregir o borrar tus datos escribiendo a <a href="mailto:marianbotella029@gmail.com">marianbotella029@gmail.com</a>. El acceso es gratuito a intervalos no menores a seis meses, salvo que acredites un interés legítimo, según el artículo 14, inciso 3 de la Ley 25.326. La Agencia de Acceso a la Información Pública, órgano de control de esa ley, recibe las denuncias y reclamos por su incumplimiento.</p>`
+};
+/* ---------- Comunidad: recetas, reseñas y cuentas, guardadas en Supabase ---------- */
+/* La clave es pública a propósito: lo que cada uno puede hacer lo deciden los permisos de la base (base.sql). */
+const SB='https://fnvkielaqgjnwedzwrve.supabase.co', SBK='sb_publishable_8_1OSkYiozPlkS4PECp_jg_uu_2pVV8';
+const CLAVE_SES='gramajo-sesion', CLAVE_BOR='gramajo-borrador', CLAVE_ESP='gramajo-codigo';
+const S={estado:'cargando',recetas:[],punt:{},res:{},ses:null,nombre:null,admin:false,den:{}};
+let cacheG=null, orC='nuevas', bor=null, avisoC='', despues=null, abierta=null, panel=null;
+const esc=function(s){ return String(s==null?'':s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;').replace(/'/g,'&#39;'); };
+const fechaC=function(f){ return new Date(f).toLocaleDateString('es-AR'); };
+const lee=function(k){ try{ return JSON.parse(localStorage.getItem(k)||'null'); }catch(e){ return null; } };
+const pone=function(k,v){ try{ if(v===null) localStorage.removeItem(k); else localStorage.setItem(k,JSON.stringify(v)); }catch(e){} };
+
+/* Pedidos */
+async function pedir(ruta,o){
+  o=o||{};
+  const h={apikey:SBK}, t=o.sinCuenta?null:await llave();
+  if(t) h.Authorization='Bearer '+t;
+  if(o.json) h['Content-Type']='application/json';
+  if(o.tipo) h['Content-Type']=o.tipo;
+  if(o.vuelve) h.Prefer='return=representation';
+  const corte=new AbortController(), reloj=setTimeout(function(){corte.abort();},o.espera||15000);
+  let r, d=null;
+  try{ r=await fetch(SB+ruta,{method:o.m||(o.json?'POST':'GET'),headers:h,body:o.json?JSON.stringify(o.json):o.cuerpo,signal:corte.signal}); const x=await r.text(); try{ d=x?JSON.parse(x):null; }catch(e){} }
+  catch(e){ throw Object.assign(new Error('Sin conexión.'),{red:true}); }
+  finally{ clearTimeout(reloj); }
+  if(!r.ok) throw Object.assign(new Error((d&&(d.message||d.msg))||'Error '+r.status),{estado:r.status,codigo:d&&(d.code||d.error_code)});
+  return d;
+}
+const quePaso=function(e){ return e.codigo==='P0001'?e.message:e.red?'No hay conexión. Probá de nuevo en un rato.':e.estado===429?'Demasiados intentos seguidos. Esperá un minuto y probá de nuevo.':'Algo falló y no se guardó. Probá de nuevo.'; };
+/* La sesión dura una hora y se renueva sola. */
+let renovando=null;
+function llave(){
+  S.ses=lee(CLAVE_SES);
+  if(!S.ses) return Promise.resolve(null);
+  if(S.ses.vence>Date.now()+60000) return Promise.resolve(S.ses.t);
+  return renovando||(renovando=pedir('/auth/v1/token?grant_type=refresh_token',{sinCuenta:true,json:{refresh_token:S.ses.r}}).then(anotarSes,function(e){ if(!e.red&&e.estado<500){ olvidar(); return null; } throw e; }).finally(function(){renovando=null;}));
+}
+function anotarSes(d){ S.ses={t:d.access_token,r:d.refresh_token,vence:Date.now()+d.expires_in*1000,id:d.user.id}; pone(CLAVE_SES,S.ses); return S.ses.t; }
+function olvidar(){ pone(CLAVE_SES,null); S.ses=null; S.nombre=null; S.admin=false; panel=null; }
+async function quienSoy(){
+  if(!await llave()) return;
+  const a=await Promise.all([pedir('/rest/v1/perfiles?select=nombre&id=eq.'+S.ses.id),pedir('/rest/v1/rpc/es_admin',{m:'POST',json:{}})]);
+  S.nombre=a[0].length?a[0][0].nombre:null; S.admin=a[1]===true;
+}
+async function todo(ruta){ let a=[], p; do{ p=await pedir(ruta+'&limit=1000&offset='+a.length); a=a.concat(p); }while(p.length===1000); return a; }
+async function traerPuntajes(){
+  const o={};
+  (await todo('/rest/v1/puntajes?select=*&order=receta_id,numero')).forEach(function(x){ o[x.receta_id?'g'+x.receta_id:'n'+x.numero]=x; });
+  S.punt=o;
+}
+async function traerGente(){
+  S.estado='cargando';
+  try{
+    const a=await Promise.all([todo('/rest/v1/recetas?select=*,perfiles(nombre)&order=id.desc'),traerPuntajes()]);
+    S.recetas=a[0]; S.estado='ok';
+  }catch(e){ S.estado='error'; }
+  cacheG=null; pintar(false);
+  if(/^#gente-/.test(location.hash)) ruta(true); else if(document.body.dataset.vista==='comunidad') pintarComunidad();
+}
+
+/* Una receta de la gente con la misma forma que las de Gramajo; el texto ya sale limpio para la página. */
+const es=function(id){ return Object.prototype.hasOwnProperty.call(ING,id); };
+function deLaGente(o,k){
+  const ing=(Array.isArray(o.ingredientes)?o.ingredientes:[]).filter(function(x){return Array.isArray(x)&&es(x[0]);}), cant={};
+  ing.forEach(function(x){ if(x[1]) cant[x[0]]=esc(x[1]); });
+  const ids=function(op){ return ing.filter(function(x){return !!x[2]===op;}).map(function(x){return x[0];}); };
+  const foto=/^[0-9a-f-]{36}\/[0-9a-z]{1,40}\.jpg$/.test(o.foto)?SB+'/storage/v1/object/public/fotos/'+o.foto:'', a=esc(o.perfiles&&o.perfiles.nombre);
+  return {i:RECETAS.length+k,id:o.id,c:'g'+o.id,uid:o.autor,n:esc(o.nombre),a:a,t:o.minutos,d:!!o.dulce,v:!ing.some(function(x){return ING[x[0]].e===1;}),req:ids(false),opt:ids(true),mas:[],f:o.creada,foto:foto,
+    det:{porc:o.porciones+(o.porciones===1?' porción':' porciones'),cant:cant,alacena:esc(o.alacena),pasos:(Array.isArray(o.pasos)?o.pasos:[]).map(esc),dato:'',foto:'Foto: '+a}};
+}
+const GENTE=function(){ return cacheG||(cacheG=S.recetas.map(deLaGente).filter(function(r){return r.req.length&&r.foto;})); };
+const cruda=function(r){ return S.recetas.filter(function(o){return o.id===r.id;})[0]; };
+const claveDe=function(r){ return r.c||r.i+1; };
+const enlace=function(r){ return r.c?'#gente-'+r.c:'#receta-'+(r.i+1); };
+const fotoR=function(r,chica){ return r.c?(chica?r.foto.replace(/\.jpg$/,'c.jpg'):r.foto):'fotos/'+(chica?'chicas/':'')+('00'+(r.i+1)).slice(-3)+'.jpg'; };
+const claveRes=function(r){ return r.c||'n'+(r.i+1); };
+const estrellas=function(n){ const k=Math.round(n); return '<span class="est" role="img" aria-label="'+String(n).replace('.',',')+' de 5 estrellas">'+'★'.repeat(k)+'<i>'+'★'.repeat(5-k)+'</i></span>'; };
+const conComa=function(n){ return n.toFixed(1).replace('.',','); };
+const puntaje=function(r){ const p=S.punt[claveRes(r)]; return p?'★ '+conComa(p.prom)+' ('+p.n+')':''; };
+const pillGente=function(r){ const p=puntaje(r); return r.c?'<span class="pill gente">De la comunidad · '+r.a+(p?' · '+p:'')+'</span>':''; };
+const mia=function(r){ return !!(r.c&&S.ses&&r.uid===S.ses.id); };
+
+function pintarComunidad(){
+  const pr=function(r){ return S.punt[r.c]||{prom:0,n:0}; };
+  const L=GENTE().filter(function(r){return orC!=='mias'||mia(r);});
+  L.sort(orC==='mejor'?function(a,b){return pr(b).prom-pr(a).prom||pr(b).n-pr(a).n||b.id-a.id;}:function(a,b){return b.id-a.id;});
+  $('c-filtros').innerHTML=[['nuevas','Más nuevas'],['mejor','Mejor puntuadas'],['mias','Mis recetas']].map(function(x){ return '<button type="button" class="chip" data-o="'+x[0]+'" aria-pressed="'+(x[0]===orC)+'">'+x[1]+'</button>'; }).join('');
+  $('c-lista').innerHTML=(avisoC?'<p class="c-aviso" role="status" style="margin-top:18px">'+avisoC+'</p>':'')+(L.length?'<div class="pila">'+L.map(function(r){
+    return '<a class="receta" href="'+enlace(r)+'"><span class="r-plato"><img src="'+fotoR(r,true)+'" alt="" loading="lazy" decoding="async"></span><span class="r-txt"><span class="r-n">'+r.n+'</span><span class="r-m">'+dur(r.t)+' · por '+r.a+'</span><span class="r-e"><span class="pill">'+(puntaje(r)||'Sin reseñas todavía')+'</span></span></span></a>';
+  }).join('')+'</div>':'<p class="vacio" style="margin-top:22px">'+(S.estado==='cargando'?'Cargando las recetas…':S.estado==='error'?'No pude cargar las recetas de la comunidad. <button type="button" class="btn chico" id="c-otra">Probar de nuevo</button>':orC==='mias'?(S.ses?'Todavía no publicaste ninguna.':'Entrá con tu mail para ver las tuyas.'):'Todavía no hay recetas. La primera puede ser la tuya.')+'</p>');
+  $('c-yo').innerHTML=S.nombre?'Entraste como <b>'+esc(S.nombre)+'</b>. <button type="button" class="btn chico" data-y="salir">Salir</button><button type="button" class="btn chico" data-y="baja">Borrar mi cuenta</button>'+(S.admin?'<a class="btn chico" href="#moderar">Tu panel</a>':''):'<button type="button" class="btn chico" data-y="entrar">Entrar con tu mail</button>';
+  avisoC='';
+}
+
+/* Reseñas: van debajo de cualquier receta, de Gramajo o de la gente. */
+async function traerRes(r){
+  const k=claveRes(r);
+  try{ S.res[k]=await pedir('/rest/v1/resenas?select=id,autor,estrellas,texto,creada,perfiles(nombre)&order=creada.desc&limit=300&'+(r.c?'receta_id=eq.'+r.id:'numero=eq.'+(r.i+1))); }
+  catch(e){ S.res[k]='error'; }
+  if(abierta&&claveRes(abierta)===k) repintarRes(abierta);
+}
+function htmlRes(r){
+  const k=claveRes(r), a=S.res[k], tit='<section class="res" aria-labelledby="t-res"><div class="res-in"><h2 id="t-res" tabindex="-1">Reseñas</h2>';
+  if(a==='error') return tit+'<p class="res-prom">No pude cargar las reseñas. <button type="button" class="btn chico" data-otra>Probar de nuevo</button></p></div></section>';
+  if(!a) return tit+'<p class="res-prom">Cargando…</p></div></section>';
+  const yo=S.ses&&S.ses.id, m=a.filter(function(x){return x.autor===yo;})[0], propia=mia(r), pr=a.length?a.reduce(function(s,x){return s+x.estrellas;},0)/a.length:0;
+  let h=tit+'<p class="res-prom">'+(a.length?estrellas(+pr.toFixed(1))+' '+conComa(pr)+' de 5, con '+a.length+(a.length===1?' reseña':' reseñas'):'Todavía no hay ninguna.')+'</p>';
+  if(!propia) h+='<form class="res-form" id="res-form" data-e="'+(m?m.estrellas:0)+'"><fieldset class="puntos"><legend>'+(m?'Tu reseña':'¿La hiciste? ¿Qué tal salió?')+'</legend>'+[1,2,3,4,5].map(function(n){ return '<label class="'+(m&&n<=m.estrellas?'on':'')+'"><input type="radio" name="e" value="'+n+'"'+(m&&m.estrellas===n?' checked':'')+' aria-label="'+n+(n===1?' estrella':' estrellas')+'">★</label>'; }).join('')+'</fieldset><label class="solo-lector" for="res-t">Comentario</label><textarea class="c-in" id="res-t" maxlength="600" placeholder="Contá cómo te salió (opcional)">'+(m?esc(m.texto):'')+'</textarea><p class="c-err" id="res-err" role="alert"></p><button type="submit" class="m-b1">'+(m?'Guardar cambios':'Publicar reseña')+'</button></form>';
+  h+=a.map(function(x){ return '<article class="res-una"><p class="quien"><b>'+esc(x.perfiles&&x.perfiles.nombre)+'</b>'+estrellas(x.estrellas)+'<span>'+fechaC(x.creada)+'</span></p>'+(x.texto?'<p>'+esc(x.texto)+'</p>':'')+(x.autor===yo?'<button type="button" class="btn chico" data-borrar="'+(+x.id)+'">Borrar</button>':S.den['r'+x.id]?'<span class="pill usa">Denunciada. Gracias, la vamos a mirar.</span>':'<button type="button" class="btn chico" data-den="'+(+x.id)+'">Denunciar</button>')+'</article>'; }).join('');
+  if(propia) h+='<div class="p-acc" style="margin-top:20px"><button type="button" class="btn" data-editar>Editar mi receta</button><button type="button" class="btn chico" data-sacar>Borrarla</button></div>';
+  else if(r.c) h+='<p class="c-pie">'+(S.den[r.c]?'Receta denunciada. Gracias, la vamos a mirar.':'<button type="button" class="btn chico" data-denr>Denunciar esta receta</button>')+'</p>';
+  return h+'<p class="c-err" id="res-mal" role="alert"></p></div></section>';
+}
+function repintarRes(r,foco){ const v=$('f-pag').querySelector('.res'); if(!v) return; v.outerHTML=htmlRes(r); if(!S.res[claveRes(r)]) traerRes(r); if(foco) $('t-res').focus({preventScroll:true}); }
+/* Mientras se guarda, el botón queda quieto para que no se mande dos veces. */
+async function guardando(b,texto,fn,mal){
+  if(b.disabled) return;
+  const t=b.textContent; b.disabled=true; b.textContent=texto;
+  try{ await fn(); }catch(e){ const p=typeof mal==='string'?$(mal):mal; if(p&&p.isConnected) p.textContent=quePaso(e); }
+  finally{ if(b.isConnected){ b.disabled=false; b.textContent=t; } }
+}
+const denunciar=async function(que){ try{ await pedir('/rest/v1/denuncias',{json:que}); }catch(e){ if(e.codigo!=='23505') throw e; } };
+
+/* Entrar: mail, código y, la primera vez, un nombre */
+let pasoE='mail';
+function pintarEntrar(p){
+  pasoE=p;
+  const mail=(lee(CLAVE_ESP)||{}).mail||'';
+  $('t-entrar').textContent=p==='nombre'?'¿Cómo te llamás?':p==='codigo'?'Fijate en tu mail':'Entrá con tu mail';
+  $('c-entrar-p').innerHTML=p==='nombre'?'Es el nombre que va a ver la gente al lado de tus recetas y reseñas.':p==='codigo'?'Mandamos un código a <b>'+esc(mail)+'</b>. Si no aparece, mirá en spam.':'Te mandamos un código para entrar. No hay contraseña.';
+  $('c-entrar-l').firstChild.textContent=p==='nombre'?'Nombre o apodo':p==='codigo'?'Código':'Mail';
+  const i=$('c-dato'); i.value='';
+  i.type=p==='mail'?'email':'text'; i.maxLength=p==='nombre'?24:p==='codigo'?10:200; i.inputMode=p==='codigo'?'numeric':p==='mail'?'email':'text'; i.autocomplete=p==='mail'?'email':p==='codigo'?'one-time-code':'nickname';
+  $('c-entrar-b').textContent=p==='mail'?'Mandame el código':p==='codigo'?'Entrar':'Listo';
+  $('c-entrar-t').hidden=p!=='mail'; $('c-entrar-o').hidden=p!=='codigo'; $('c-entrar-err').textContent='';
+  if(!$('c-entrar').open) $('c-entrar').showModal();
+  i.focus();
+}
+async function conCuenta(fn){
+  if(S.ses&&S.nombre) return fn();
+  despues=fn;
+  if(lee(CLAVE_SES)&&!S.nombre){ try{ await quienSoy(); }catch(e){} if(S.nombre){ despues=null; return fn(); } if(S.ses) return pintarEntrar('nombre'); }
+  const w=lee(CLAVE_ESP); pintarEntrar(w&&Date.now()-w.d<15*60000?'codigo':'mail');
+}
+async function pasoEntrar(){
+  const v=$('c-dato').value.trim(), mal=function(t){ $('c-entrar-err').textContent=t; };
+  mal('');
+  if(pasoE==='mail'){
+    if(!/^\S+@\S+\.\S+$/.test(v)) return mal('Revisá el mail, le falta algo.');
+    try{ await pedir('/auth/v1/otp',{sinCuenta:true,json:{email:v,create_user:true}}); }
+    catch(e){ return mal(e.estado===429||e.red?quePaso(e):'No pudimos mandar el código. Revisá el mail o probá en un rato.'); }
+    pone(CLAVE_ESP,{mail:v,d:Date.now()}); return pintarEntrar('codigo');
+  }
+  if(pasoE==='codigo'){
+    const c=v.replace(/\D/g,'');
+    if(c.length<6) return mal('Copiá el código entero.');
+    try{ anotarSes(await pedir('/auth/v1/verify',{sinCuenta:true,json:{type:'email',email:(lee(CLAVE_ESP)||{}).mail,token:c}})); }
+    catch(e){ return mal(e.red||e.estado===429?quePaso(e):'Ese código no va o ya venció.'); }
+    pone(CLAVE_ESP,null); S.res={};
+    try{ await quienSoy(); }catch(e){ return mal(quePaso(e)); }
+    if(!S.nombre) return pintarEntrar('nombre');
+  }else{
+    if(v.length<2) return mal('Poné dos letras o más.');
+    try{ await pedir('/rest/v1/perfiles',{json:{id:S.ses.id,nombre:v}}); S.nombre=v; }
+    catch(e){ return mal(e.codigo==='23505'?'Ese nombre ya está usado. Probá con otro.':quePaso(e)); }
+  }
+  const f=despues; despues=null; $('c-entrar').close();
+  if(document.body.dataset.vista==='comunidad') pintarComunidad();
+  if(f) await f();
+}
+
+/* Publicar. El borrador queda en el navegador hasta que se publica. */
+const borNuevo=function(){ return {id:null,n:'',t:'',porc:'',d:false,ing:[],alacena:'',pasos:['',''],foto:'',vieja:''}; };
+const guardarBor=function(){ pone(CLAVE_BOR,bor); };
+function pintarPublicar(){
+  if(!S.ses||!S.nombre){
+    $('vista-publicar').innerHTML='<h2 id="t-pub" tabindex="-1">Publicá tu receta</h2><p class="bajada">Primero entrá con tu mail. Es para que después puedas editarla o borrarla.</p><button type="button" class="m-b1" id="p-entrar">Entrar con tu mail</button>'; return;
+  }
+  if(!bor){ const g=lee(CLAVE_BOR); bor=g&&Array.isArray(g.ing)&&Array.isArray(g.pasos)?Object.assign(borNuevo(),g,{ing:g.ing.filter(function(x){return es(x[0]);})}):borNuevo(); }
+  const f=bor.foto||(bor.vieja?SB+'/storage/v1/object/public/fotos/'+bor.vieja:'');
+  $('vista-publicar').innerHTML='<h2 id="t-pub" tabindex="-1">'+(bor.id?'Editá tu receta':'Publicá tu receta')+'</h2><p class="bajada">Escribila como se la contarías a alguien que la va a hacer hoy.</p><form id="c-form" novalidate>'
+  +'<div class="c-campo"><label for="p-n">Nombre</label><input class="c-in" id="p-n" maxlength="70" placeholder="Guiso de los domingos" value="'+esc(bor.n)+'"><p class="c-err" id="e-n"></p></div>'
+  +'<div class="c-campo"><span class="c-rot">Foto</span><p class="c-ayuda">Sacada con el celular está perfecta. Que se vea el plato y que sea tuya.</p><label class="c-foto'+(f?' hay':'')+'" id="c-foto"'+(f?' style="background-image:url('+esc(f)+')"':'')+'><span>'+(f?'Cambiar foto':'Elegir una foto')+'</span><input class="solo-lector" type="file" accept="image/*" id="p-foto"></label><p class="c-err" id="e-foto" role="status"></p></div>'
+  +'<div class="c-dos"><div class="c-campo"><label for="p-t">Minutos</label><input class="c-in" id="p-t" type="number" inputmode="numeric" min="1" max="1440" placeholder="40" value="'+esc(bor.t)+'"><p class="c-err" id="e-t"></p></div><div class="c-campo"><label for="p-porc">Porciones</label><input class="c-in" id="p-porc" type="number" inputmode="numeric" min="1" max="50" placeholder="4" value="'+esc(bor.porc)+'"><p class="c-err" id="e-porc"></p></div></div>'
+  +'<div class="c-campo"><label for="p-ing">Ingredientes</label><p class="c-ayuda">Se eligen de la lista de Gramajo. Así tu receta le aparece a quien los tenga.</p><div class="busca"><input type="search" id="p-ing" placeholder="Escribí un ingrediente" autocomplete="off"></div><div class="chips opciones" id="p-op" role="group" aria-label="Opciones" hidden></div><p class="vacio" id="p-sin" hidden>Ese no está en la lista. Anotalo abajo, en “Algo más”.</p><ul class="c-ings" id="p-ings"></ul><p class="c-err" id="e-ing"></p></div>'
+  +'<div class="c-campo"><label for="p-al">Algo más</label><p class="c-ayuda">Lo que no encontraste en la lista. Sal, aceite, pimienta y agua se dan por hechos.</p><input class="c-in" id="p-al" maxlength="160" placeholder="Polvo de hornear, esencia de vainilla" value="'+esc(bor.alacena)+'"></div>'
+  +'<fieldset class="c-campo"><legend>Paso a paso</legend><ol class="c-pasos" id="p-pasos"></ol><button type="button" class="btn chico" id="p-mas">Agregar un paso</button><p class="c-err" id="e-pasos"></p></fieldset>'
+  +'<label class="c-tilde"><input type="checkbox" id="p-d"'+(bor.d?' checked':'')+'><span>Es un postre o algo dulce</span></label>'
+  +'<label class="c-tilde"><input type="checkbox" id="p-ok"><span>La receta y la foto son mías o tengo permiso para usarlas, y acepto los <a href="#terminos">términos</a> y la <a href="#privacidad">política de privacidad</a>.</span></label><p class="c-err" id="e-ok"></p>'
+  +'<p class="c-err" id="e-todo" role="alert"></p><button type="submit" class="m-b1" style="margin-top:12px">'+(bor.id?'Guardar cambios':'Publicar')+'</button><button type="button" class="btn chico" id="p-cero" style="margin-left:18px">'+(bor.id?'Cancelar':'Empezar de nuevo')+'</button></form>';
+  pintarIngs(); pintarPasos();
+}
+function pintarIngs(){
+  $('p-ings').innerHTML=bor.ing.map(function(x,k){ const l=ING[x[0]].l; return '<li data-k="'+k+'"><b>'+l+'</b><button type="button" class="c-x" data-quita aria-label="Sacar '+l+'">×</button><input class="c-in" data-cant maxlength="40" placeholder="Cantidad" aria-label="Cantidad de '+l+'" value="'+esc(x[1])+'"><label><input type="checkbox" data-op'+(x[2]?' checked':'')+'>Es opcional</label></li>'; }).join('');
+}
+function pintarPasos(){
+  $('p-pasos').innerHTML=bor.pasos.map(function(p,k){ return '<li data-k="'+k+'"><textarea class="c-in" maxlength="600" aria-label="Paso '+(k+1)+'">'+esc(p)+'</textarea><button type="button" class="c-x" data-quita aria-label="Sacar el paso '+(k+1)+'"'+(bor.pasos.length<2?' hidden':'')+'>×</button></li>'; }).join('');
+  $('p-mas').hidden=bor.pasos.length>=30;
+}
+function opcionesP(){
+  const q=sinTildes($('p-ing').value.trim()), ya=bor.ing.map(function(x){return x[0];});
+  if(q.length<2||ya.length>=40) return null;
+  const pos=function(id){ return sinTildes(ING[id].l).indexOf(q); };
+  return ORDEN.filter(function(id){return ya.indexOf(id)<0&&pos(id)>=0;}).sort(function(a,b){return (pos(a)>0)-(pos(b)>0)||(USA.has(b)-USA.has(a))||ING[a].l.length-ING[b].l.length;}).slice(0,8);
+}
+function pintarOpP(){ const o=opcionesP(); $('p-op').hidden=!o||!o.length; $('p-sin').hidden=!o||o.length>0; $('p-op').innerHTML=(o||[]).map(function(id){return chipDe(id,'');}).join(''); }
+function leerForm(){
+  if(!$('p-n')) return;
+  bor.n=$('p-n').value.trim(); bor.t=$('p-t').value; bor.porc=$('p-porc').value; bor.alacena=$('p-al').value.trim().replace(/\.+$/,''); bor.d=$('p-d').checked;
+}
+/* La foto se achica y se pasa a JPG antes de subirla; de paso se van los datos de ubicación. */
+function recorte(im,w,h,q){
+  const c=document.createElement('canvas'); c.width=w; c.height=h;
+  const iw=im.naturalWidth, ih=im.naturalHeight, z=Math.max(w/iw,h/ih), x=c.getContext('2d');
+  x.fillStyle='#fff'; x.fillRect(0,0,w,h); x.drawImage(im,(w-iw*z)/2,(h-ih*z)/2,iw*z,ih*z);
+  return c.toDataURL('image/jpeg',q);
+}
+const abrirImg=function(u){ return new Promise(function(si,no){ const im=new Image(); im.onload=function(){si(im);}; im.onerror=no; im.src=u; }); };
+async function cargarFoto(file){
+  const e=$('e-foto'); e.textContent='';
+  if(!file) return;
+  const u=URL.createObjectURL(file);
+  try{
+    const im=await abrirImg(u);
+    if(im.naturalWidth<500){ e.textContent='Esa foto es muy chica. Probá con una más grande.'; return; }
+    bor.foto=recorte(im,1200,900,.8); guardarBor();
+    const l=$('c-foto'); if(!l) return;
+    l.classList.add('hay'); l.style.backgroundImage='url('+bor.foto+')'; l.querySelector('span').textContent='Cambiar foto';
+  }catch(x){ e.textContent='No pude abrir ese archivo. Probá con una foto JPG o PNG.'; }
+  finally{ URL.revokeObjectURL(u); }
+}
+async function subirFoto(d){
+  const n=Date.now().toString(36)+Math.random().toString(36).slice(2,8), im=await abrirImg(d);
+  const sube=async function(nom,dato){ await pedir('/storage/v1/object/fotos/'+S.ses.id+'/'+nom+'.jpg',{m:'POST',tipo:'image/jpeg',espera:60000,cuerpo:await (await fetch(dato)).blob()}); };
+  await Promise.all([sube(n,d),sube(n+'c',recorte(im,480,360,.78))]);
+  return S.ses.id+'/'+n+'.jpg';
+}
+const tirarFotos=function(fs){ fs=fs.filter(Boolean); return fs.length?pedir('/storage/v1/object/fotos',{m:'DELETE',json:{prefixes:fs.concat(fs.map(function(f){return f.replace(/\.jpg$/,'c.jpg');}))}}).catch(function(){}):Promise.resolve(); };
+function publicar(b){
+  leerForm(); guardarBor();
+  const t=+bor.t, po=+bor.porc, pasos=bor.pasos.map(function(p){return p.trim();}).filter(Boolean), err={
+    n:bor.n.length<3?'Ponele un nombre.':'', foto:bor.foto||bor.vieja?'':'Falta la foto.', t:t>=1&&t<=1440&&t%1===0?'':'¿Cuántos minutos lleva?', porc:po>=1&&po<=50&&po%1===0?'':'¿Para cuántos es?',
+    ing:bor.ing.some(function(x){return !x[2];})?'':'Agregá al menos un ingrediente que no sea opcional.', pasos:pasos.length?'':'Contá cómo se hace.', ok:$('p-ok').checked?'':'Falta que aceptes esto para publicar.'};
+  let primero=null;
+  Object.keys(err).forEach(function(k){ $('e-'+k).textContent=err[k]; if(err[k]&&!primero) primero=k; });
+  $('e-todo').textContent=primero?'Falta completar algo. Está marcado arriba.':'';
+  if(primero){ $({n:'p-n',foto:'p-foto',t:'p-t',porc:'p-porc',ing:'p-ing',ok:'p-ok'}[primero]||'p-mas').focus(); return; }
+  conCuenta(function(){ return guardando(b,bor.id?'Guardando…':'Publicando…',async function(){
+    const nueva=bor.foto?await subirFoto(bor.foto):'';
+    const o={nombre:bor.n,minutos:t,porciones:po,dulce:bor.d,ingredientes:bor.ing.map(function(x){return [x[0],String(x[1]||'').trim(),x[2]?1:0];}),alacena:bor.alacena,pasos:pasos,foto:nueva||bor.vieja};
+    let v;
+    try{ v=await pedir('/rest/v1/recetas?select=*,perfiles(nombre)'+(bor.id?'&id=eq.'+bor.id:''),{m:bor.id?'PATCH':'POST',json:o,vuelve:true}); if(!v||!v.length) throw new Error('nada'); }
+    catch(e){ if(nueva) tirarFotos([nueva]); throw e; }
+    if(nueva&&bor.vieja) tirarFotos([bor.vieja]);
+    S.recetas=v.concat(S.recetas.filter(function(x){return x.id!==v[0].id;})); cacheG=null;
+    avisoC=bor.id?'Cambios guardados.':'<b>Publicada.</b> Ya la ven todos.';
+    bor=null; pone(CLAVE_BOR,null); orC='mias'; pintar(false); location.hash='#comunidad';
+  },'e-todo'); });
+}
+async function borrarReceta(r){
+  const v=await pedir('/rest/v1/recetas?id=eq.'+r.id,{m:'DELETE',vuelve:true});
+  if(!v||!v.length) throw new Error('nada');
+  tirarFotos([v[0].foto]);
+  S.recetas=S.recetas.filter(function(o){return o.id!==r.id;}); cacheG=null; pintar(false);
+}
+
+/* Panel de Mariano: mirar denuncias y lo último publicado, y borrar */
+async function traerPanel(){
+  try{ panel=await pedir('/rest/v1/denuncias?select=id,receta_id,resena_id,resenas(id,estrellas,texto,perfiles(nombre))&order=id.desc&limit=500'); }catch(e){ panel='error'; }
+  if(document.body.dataset.vista==='moderar') pintarModerar();
+}
+function pintarModerar(){
+  const V=$('vista-moderar'), cab='<h2 id="t-mod" tabindex="-1">Tu panel</h2>';
+  if(!S.admin){ V.innerHTML=cab+'<p>'+(S.ses&&S.estado==='cargando'?'Cargando…':'Esta parte es solo para quien administra Gramajo.')+'</p>'; return; }
+  if(!panel){ V.innerHTML=cab+'<p>Cargando…</p>'; traerPanel(); return; }
+  if(panel==='error'){ panel=null; V.innerHTML=cab+'<p>No pude cargar las denuncias. Volvé a entrar en un rato.</p>'; return; }
+  const cuantas={}, res=[], G=GENTE();
+  panel.forEach(function(d){ const k=d.receta_id?'g'+d.receta_id:'r'+d.resena_id; if(!cuantas[k]&&d.resenas) res.push(d.resenas); cuantas[k]=(cuantas[k]||0)+1; });
+  const veces=function(k){ return cuantas[k]===1?'1 denuncia':cuantas[k]+' denuncias'; };
+  const rden=G.filter(function(r){return cuantas[r.c];}), ult=G.slice(0,20);
+  const ficha=function(r,b,nota){ return '<article class="mod" data-r="'+r.c+'"><img src="'+fotoR(r,true)+'" alt="" loading="lazy"><div><p><b>'+r.n+'</b><br>'+dur(r.t)+' · por '+r.a+' · '+enLista(r.req)+nota+'</p><div class="p-acc"><a class="btn chico" href="'+enlace(r)+'">Verla entera</a>'+b+'<button type="button" class="btn" data-m="borrar">Borrar</button></div><p class="c-err"></p></div></article>'; };
+  V.innerHTML=cab+'<p>Esto lo ves solo vos.</p><h3 class="grupo"><span>Denuncias</span><span class="cuenta">'+(res.length+rden.length)+'</span></h3>'
+  +(rden.map(function(r){return ficha(r,'<button type="button" class="btn lleno" data-m="dejar">Dejarla</button>','<br>'+veces(r.c));}).join('')
+  +res.map(function(x){ return '<article class="mod" style="display:block" data-x="'+(+x.id)+'"><p><b>'+esc(x.perfiles&&x.perfiles.nombre)+'</b> '+estrellas(x.estrellas)+' '+veces('r'+x.id)+'</p><p>'+esc(x.texto)+'</p><div class="p-acc"><button type="button" class="btn lleno" data-m="dejar">Dejarla</button><button type="button" class="btn" data-m="borrar">Borrar</button></div><p class="c-err"></p></article>'; }).join('')||'<p class="vacio">No hay denuncias.</p>')
+  +'<h3 class="grupo"><span>Últimas recetas</span><span class="cuenta">'+ult.length+'</span></h3>'+(ult.map(function(r){return ficha(r,'','');}).join('')||'<p class="vacio">Todavía no hay ninguna.</p>');
+}
+
+/* Qué pantalla de la comunidad corresponde a la dirección */
+function vistaC(h){ return {'#comunidad':'comunidad','#publicar':'publicar','#moderar':'moderar','#terminos':'legal','#privacidad':'legal'}[h]||null; }
+function pintarC(v){
+  if(v==='comunidad') pintarComunidad();
+  if(v==='publicar') pintarPublicar();
+  if(v==='moderar') pintarModerar();
+  if(v==='legal') $('vista-legal').innerHTML=LEGAL[location.hash.slice(1)];
+}
+/* Los borrados piden un segundo toque. */
+const seguro=function(b){ if(b.dataset.seguro) return true; b.dataset.seguro=1; b.textContent='¿Seguro? Tocá de nuevo'; return false; };
+function enlazarC(){
+  $('c-entrar-f').addEventListener('submit',async function(e){
+    e.preventDefault(); const b=$('c-entrar-b'); if(b.disabled) return;
+    b.disabled=true; try{ await pasoEntrar(); }finally{ b.disabled=false; }
+  });
+  $('c-entrar').addEventListener('cancel',function(){ despues=null; });
+  $('c-entrar-o').addEventListener('click',function(){ pone(CLAVE_ESP,null); pintarEntrar('mail'); });
+  $('c-cancelar').addEventListener('click',function(){ pone(CLAVE_ESP,null); despues=null; $('c-entrar').close(); });
+  $('vista-comunidad').addEventListener('click',async function(e){
+    const b=e.target.closest('button'); if(!b) return;
+    if(b.dataset.o){ orC=b.dataset.o; pintarComunidad(); $('c-filtros').querySelector('[data-o="'+orC+'"]').focus(); }
+    if(b.id==='c-otra'){ traerGente(); pintarComunidad(); }
+    if(b.dataset.y==='entrar') conCuenta(function(){});
+    if(b.dataset.y==='salir'){ pedir('/auth/v1/logout?scope=local',{m:'POST'}).catch(function(){}).then(function(){ olvidar(); S.res={}; pintarComunidad(); }); }
+    if(b.dataset.y==='baja'&&seguro2(b)) guardando(b,'Borrando…',async function(){
+      await llave(); await tirarFotos(S.recetas.filter(function(o){return o.autor===S.ses.id;}).map(function(o){return o.foto;}));
+      await pedir('/rest/v1/rpc/borrar_mi_cuenta',{m:'POST',json:{}});
+      olvidar(); bor=null; pone(CLAVE_BOR,null); S.res={}; avisoC='Tu cuenta, tus recetas y tus reseñas ya no están.'; await traerGente();
+    },'c-yo-err');
+  });
+  const V=$('vista-publicar');
+  V.addEventListener('submit',function(e){ e.preventDefault(); publicar(V.querySelector('[type=submit]')); });
+  V.addEventListener('input',function(e){
+    const li=e.target.closest('li');
+    if(e.target.id==='p-ing') return pintarOpP();
+    if(li&&e.target.matches('[data-cant]')) bor.ing[li.dataset.k][1]=e.target.value;
+    else if(li&&e.target.matches('textarea')) bor.pasos[li.dataset.k]=e.target.value;
+    else if(!li&&e.target.type!=='file') leerForm();
+  });
+  V.addEventListener('change',function(e){
+    if(e.target.id==='p-foto') return cargarFoto(e.target.files[0]);
+    if(e.target.matches('[data-op]')) bor.ing[e.target.closest('li').dataset.k][2]=e.target.checked?1:0;
+    if(bor) guardarBor();
+  });
+  V.addEventListener('keydown',function(e){ if(e.key!=='Enter'||e.target.tagName!=='INPUT') return; e.preventDefault(); if(e.target.id==='p-ing'){ const b=$('p-op').querySelector('.chip'); if(b) b.click(); } });
+  V.addEventListener('click',function(e){
+    const c=e.target.closest('#p-op .chip'), q=e.target.closest('[data-quita]');
+    if(e.target.id==='p-entrar') conCuenta(function(){ if(document.body.dataset.vista==='publicar'){ pintarPublicar(); $('p-n').focus(); } });
+    if(e.target.id==='p-cero'){ const ed=bor.id; if(!ed&&!seguro(e.target)) return; bor=null; pone(CLAVE_BOR,null); if(ed) location.hash='#comunidad'; else{ pintarPublicar(); $('p-n').focus(); } }
+    if(c){ bor.ing.push([c.dataset.id,'',0]); $('p-ing').value=''; pintarOpP(); pintarIngs(); guardarBor(); $('p-ings').lastElementChild.querySelector('[data-cant]').focus(); }
+    if(q){ const li=q.closest('li'), pasos=!!q.closest('#p-pasos'); (pasos?bor.pasos:bor.ing).splice(li.dataset.k,1); if(pasos) pintarPasos(); else pintarIngs(); guardarBor(); $(pasos?'p-mas':'p-ing').focus(); }
+    if(e.target.id==='p-mas'){ bor.pasos.push(''); pintarPasos(); $('p-pasos').lastElementChild.querySelector('textarea').focus(); }
+  });
+  $('f-pag').addEventListener('change',function(e){ if(e.target.name!=='e') return; const n=+e.target.value; $('res-form').dataset.e=n; $('res-form').querySelectorAll('label').forEach(function(l){ const i=l.querySelector('input'); if(i) l.classList.toggle('on',+i.value<=n); }); $('res-err').textContent=''; });
+  $('f-pag').addEventListener('submit',function(e){
+    e.preventDefault();
+    const n=+$('res-form').dataset.e, t=$('res-t').value.trim(), r=abierta, k=claveRes(r), b=e.target.querySelector('[type=submit]');
+    if(!n){ $('res-err').textContent='Elegí de 1 a 5 estrellas.'; return; }
+    conCuenta(function(){ return guardando(b,'Guardando…',async function(){
+      if(mia(r)){ repintarRes(r,true); return; }
+      const ya=(await pedir('/rest/v1/resenas?select=id&autor=eq.'+S.ses.id+'&'+(r.c?'receta_id=eq.'+r.id:'numero=eq.'+(r.i+1))))[0];
+      if(ya) await pedir('/rest/v1/resenas?id=eq.'+ya.id,{m:'PATCH',json:{estrellas:n,texto:t}});
+      else await pedir('/rest/v1/resenas',{json:Object.assign({estrellas:n,texto:t},r.c?{receta_id:r.id}:{numero:r.i+1})});
+      await Promise.all([traerRes(r),traerPuntajes().catch(function(){})]); pintarRecetas(calcular());
+      if(abierta===r) $('t-res').focus({preventScroll:true});
+    },'res-err'); });
+  });
+  $('f-pag').addEventListener('click',function(e){
+    const b=e.target.closest('button'), r=abierta; if(!b||!b.closest('.res')) return;
+    const d=b.dataset;
+    if('otra' in d){ delete S.res[claveRes(r)]; repintarRes(r); }
+    if(d.borrar&&seguro(b)) guardando(b,'Borrando…',async function(){ await pedir('/rest/v1/resenas?id=eq.'+d.borrar,{m:'DELETE'}); await Promise.all([traerRes(r),traerPuntajes().catch(function(){})]); pintarRecetas(calcular()); },'res-mal');
+    if(d.den||'denr' in d) conCuenta(function(){ return guardando(b,'Mandando…',async function(){
+      await denunciar(d.den?{resena_id:+d.den}:{receta_id:r.id}); S.den[d.den?'r'+d.den:r.c]=1; panel=null; repintarRes(r,true);
+    },'res-mal'); });
+    if('editar' in d){ const o=cruda(r); bor=Object.assign(borNuevo(),{id:o.id,n:o.nombre,t:o.minutos,porc:o.porciones,d:o.dulce,ing:o.ingredientes.filter(function(x){return es(x[0]);}).map(function(x){return x.slice();}),alacena:o.alacena,pasos:o.pasos.slice(),vieja:o.foto}); location.hash='#publicar'; }
+    if('sacar' in d&&seguro(b)) guardando(b,'Borrando…',async function(){ await borrarReceta(r); avisoC='Receta borrada.'; location.hash='#comunidad'; },'res-mal');
+  });
+  $('vista-moderar').addEventListener('click',function(e){
+    const b=e.target.closest('[data-m]'); if(!b) return;
+    const c=b.closest('.mod'), borra=b.dataset.m==='borrar', id=c.dataset.r, x=c.dataset.x;
+    if(borra&&!seguro(b)) return;
+    guardando(b,borra?'Borrando…':'Guardando…',async function(){
+      if(!borra) await pedir('/rest/v1/denuncias?'+(id?'receta_id=eq.'+id.slice(1):'resena_id=eq.'+x),{m:'DELETE'});
+      else if(id) await borrarReceta({id:+id.slice(1)});
+      else{ await pedir('/rest/v1/resenas?id=eq.'+x,{m:'DELETE'}); S.res={}; traerPuntajes().catch(function(){}); }
+      await traerPanel(); $('t-mod').focus({preventScroll:true});
+    },c.querySelector('.c-err'));
+  });
+  arrancarC();
+}
+const seguro2=function(b){ if(b.dataset.seguro) return true; b.dataset.seguro=1; b.textContent='¿Seguro? Se borran tus recetas y reseñas. Tocá de nuevo'; return false; };
+async function arrancarC(){
+  S.ses=lee(CLAVE_SES);
+  const w=lee(CLAVE_ESP);
+  try{ await quienSoy(); }catch(e){}
+  const v=document.body.dataset.vista;
+  if(S.ses){ if(vistaC(location.hash)&&v!=='legal') pintarC(v); if(abierta&&S.res[claveRes(abierta)]) repintarRes(abierta); }
+  /* Si el celular recargó la página mientras buscaba el código en el mail, vuelve a pedirlo. */
+  else if(w&&Date.now()-w.d<15*60000) pintarEntrar('codigo');
+}
+
 /* ---------- Navegación ---------- */
 let vuelta=null, porPestana=false;
 /* En la compu las dos pantallas van una abajo de la otra: "Qué sale" baja hasta la lista. */
 const arribaDe=function(v){ return v==='recetas'&&window.matchMedia('(min-width:940px)').matches?Math.max(0,$('vista-recetas').getBoundingClientRect().top+window.scrollY):0; };
 function ruta(inicio){
-  const m=/^#receta-(\d+)$/.exec(location.hash), r=m?RECETAS[m[1]-1]:null;
-  const v=r?'receta':(location.hash==='#recetas'?'recetas':(location.hash==='#heladera'?'heladera':'inicio')), antes=document.body.dataset.vista;
+  const m=/^#receta-(\d+)$/.exec(location.hash), g=/^#gente-(\w+)$/.exec(location.hash), r=m?RECETAS[m[1]-1]:g?GENTE().filter(function(x){return x.c===g[1];})[0]:null, vc=g&&!r?'comunidad':vistaC(location.hash);
+  abierta=r||null;
+  const v=r?'receta':(location.hash==='#recetas'?'recetas':(location.hash==='#heladera'?'heladera':vc||'inicio')), antes=document.body.dataset.vista;
   if(r&&antes!=='receta') vuelta=inicio===true?null:{v:antes,y:window.scrollY};
   document.body.dataset.vista=v;
-  ['heladera','recetas'].forEach(function(k){
-    if(k===v) $('tab-'+k).setAttribute('aria-current','page'); else $('tab-'+k).removeAttribute('aria-current');
+  ['heladera','recetas','comunidad'].forEach(function(k){
+    if(k===v||(k==='comunidad'&&v!=='inicio'&&v!=='receta'&&vc)) $('tab-'+k).setAttribute('aria-current','page'); else $('tab-'+k).removeAttribute('aria-current');
   });
+  if(vc&&!r) pintarC(v);
   if(r){
+    $('f-volver').setAttribute('href',r.c?'#comunidad':'#recetas');
     pintarFicha(r); window.scrollTo(0,0);
     if(inicio!==true) $('f-nombre').focus({preventScroll:true});
   }else if(antes==='receta'){
@@ -2409,7 +2940,7 @@ function ruta(inicio){
   }
   if(antes==='receta'&&!r&&st.filtro==='favoritas') pintarRecetas(calcular());
   pantalla();
-  if(!r&&antes!=='receta'&&v!==antes&&(v==='inicio'||antes==='inicio')&&inicio!==true) window.scrollTo(0,v==='inicio'?0:arribaDe(v));
+  if(!r&&antes!=='receta'&&v!==antes&&(v==='inicio'||antes==='inicio'||vc||vistaC('#'+antes)||antes==='legal')&&inicio!==true) window.scrollTo(0,v==='inicio'?0:arribaDe(v));
   porPestana=false;
 }
 
@@ -2477,14 +3008,14 @@ function enlazar(){
   });
   $('f-pag').addEventListener('click',function(e){
     const b=e.target.closest('.fav'); if(!b) return;
-    const n=+b.dataset.n; cambiarFav(n); b.outerHTML=botonFav(n); $('f-pag').querySelector('.fav').focus({preventScroll:true});
+    const n=isNaN(b.dataset.n)?b.dataset.n:+b.dataset.n; cambiarFav(n); b.outerHTML=botonFav(n); $('f-pag').querySelector('.fav').focus({preventScroll:true});
   });
   document.addEventListener('visibilitychange',pantalla);
   window.addEventListener('hashchange',ruta);
 }
 
 function arrancar(d){
-  cargar(d); enlazar(); pintarInicio(); pintar(false); ruta(true);
+  cargar(d); enlazar(); enlazarC(); pintarInicio(); pintar(false); ruta(true); traerGente();
 }
 const hot=window.claude&&window.claude.hot;
 if(hot&&hot.snapshot) hot.snapshot(function(){ const f=foto(); f.filtro=st.filtro; f.orden=st.orden; return f; });
