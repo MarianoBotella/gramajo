@@ -1399,12 +1399,233 @@ Paletas de yogur y fruta|10|vd|yogur,frutilla|miel,banana,durazno|Licuá el yogu
 const CLAVE='heladera-v2';
 /* Cuarto dato de un ingrediente: el de las recetas por el que vale (vacío vale por asado). */
 const ING={}, ORDEN=[], VALE={};
+/* Variantes de los ingredientes de arriba: la app las distingue, y sirven en las recetas que piden el de siempre.
+   ingrediente de siempre (o varios, con coma)|Variante;Variante=otras palabras con las que se busca;Variante#id
+   *3 al empezar: no reemplaza a ninguno y va en el estante 3. hamburguesa*3: vale por hamburguesa, pero en el estante 3.
+   El id sale del nombre: si se cambia un nombre ya publicado, ponerle #id con el de antes. */
+const VARIANTES=`
+papa|Papa blanca;Papa negra;Papa colorada;Papa andina
+*0|Papas bastón congeladas=prefritas;Papas noisette congeladas
+batata|Batata colorada;Batata morada;Batata blanca
+cebolla|Cebolla blanca;Cebolla dulce;Cebollitas baby=perla
+ajo|Ajo blanco;Ajo colorado=morado
+*0|Ajo negro
+tomate|Tomate redondo=larga vida comun;Tomate corazón de buey;Tomate platense
+*0|Tomate verde
+zanahoria|Zanahorias baby;Zanahoria rallada
+zapallo|Zapallo#zapallocomun;Calabaza=zapallo;Zapallo criollo;Zapallo plomo
+zapallito|Zapallito redondo=verde tronco;Zucchini=zapallito largo italiano;Zucchini amarillo=zapallito
+berenjena|Berenjena rayada=listada;Berenjena blanca
+morron|Morrón rojo=aji pimiento;Morrón verde=aji pimiento;Morrón amarillo=aji pimiento
+lechuga|Lechuga criolla;Lechuga mantecosa;Lechuga morada;Lechuga repollada=iceberg;Lechuga romana;Lechuga francesa;Lechuga capuchina;Mix de hojas verdes=lechuga ensalada
+rucula|Rúcula selvática
+espinaca|Espinaca#espinacafresca;Espinaca baby;Espinaca congelada;Acelga;Acelga congelada
+repollo|Repollo blanco;Repollo verde;Repollo crespo
+coliflor|Coliflor congelada
+brocoli|Brócoli congelado
+chaucha|Chauchas rollizas=redondas;Chauchas planas=balinas;Chauchas congeladas;Chauchas en lata
+choclo|Choclo amarillo;Choclo blanco;Choclo congelado=granos
+*0|Choclo cremoso en lata
+remolacha|Remolacha cocida envasada;Remolacha en lata
+champi|Champiñones fileteados;Hongos shiitake=setas;Hongos de pino;Mix de hongos=setas
+hongossecos|Hongos de pino secos;Funghi porcini=hongos secos boletus
+perejil|Perejil liso;Perejil crespo
+albahaca|Albahaca morada
+menta|Hierbabuena=menta
+palta|Palta hass=aguacate negra;Palta de piel lisa=aguacate verde
+naranja|Naranja de ombligo;Naranja de jugo;Naranja sanguina=roja
+mandarina|Mandarina criolla;Mandarina sin semilla=clementina
+pomelo|Pomelo rosado=rojo;Pomelo amarillo=blanco
+lima|Limón sutil=lima
+manzana|Manzana roja=deliciosa red;Manzana amarilla=golden;Manzana gala=roja;Manzana fuji;Manzana pink lady=rosada
+banana|Bananita dominico;Bananas congeladas
+platano|Plátano verde=macho;Plátano maduro
+pera|Pera williams;Pera packham;Pera d’Anjou=danjou;Pera bosc=marron
+*0|Peras en lata=almibar
+durazno|Durazno#duraznofresco=fresco;Durazno blanco;Duraznos en lata=almibar;Duraznos congelados
+frutilla|Frutillas congeladas
+uva|Uvas blancas=verdes;Uvas negras;Uvas rosadas
+kiwi|Kiwi verde;Kiwi amarillo=gold
+anana|Ananá en lata=almibar piña;Ananá congelado=piña
+melon|Melón rocío de miel=blanco;Melón escrito=cantalupo
+sandia|Sandía sin semillas
+ciruela|Ciruela roja;Ciruela negra;Ciruela amarilla
+cereza|Cerezas congeladas
+*0|Guindas=cerezas
+damasco|Damascos en lata=almibar
+arandanos|Arándanos congelados
+frambuesa|Frambuesas congeladas
+moras|Moras congeladas
+mango|Mango congelado
+maracuya|Pulpa de maracuyá congelada
+higos|Higos negros=frescos;Higos blancos=frescos
+*0|Higos secos;Coco fresco;Brotes de alfalfa;Brotes mixtos;Corazones de alcaucil en lata
+mandioca|Mandioca congelada
+habas|Habas congeladas
+esparragos|Espárragos verdes;Espárragos blancos;Espárragos en lata
+aji|Ají jalapeño=chile;Ají habanero=chile;Locoto=aji rocoto
+picada|Carne picada común;Carne picada especial=magra;Carne picada de cerdo
+*1|Carne picada de pollo
+bife|Bife angosto;Bife ancho;Bife de costilla=t-bone costeleta;Cuadril#cuadrilsolo;Colita de cuadril;Aguja;Tortuguita;Carnaza;Marucha;Palomita;Carne para guiso=cubos estofado
+asado|Asado#asadocomun;Costillas de vaca;Asado banderita;Asado del centro;Costillar;Falda parrillera;Arañita
+hamburguesa|Hamburguesas caseras=carne;Hamburguesas congeladas=carne paty;Hamburguesas de pollo
+hamburguesa*3|Hamburguesas vegetales=veganas vegetarianas
+pollo|Pollo entero;Pollo trozado;Muslos de pollo;Patas de pollo
+higado|Hígado de vaca;Hígado de pollo=higaditos
+cerdo|Costeletas de cerdo=chuletas;Lomo de cerdo;Pulpa de cerdo;Paleta de cerdo;Nalga de cerdo;Churrasquitos de cerdo
+*1|Lechón=cerdo
+cordero,asado|Costillitas de cordero;Pierna de cordero;Paleta de cordero
+chorizo|Chorizo puro cerdo;Chorizo criollo;Chorizo bombón
+morcilla|Morcilla criolla;Morcilla vasca;Morcilla bombón
+salchicha|Salchichas tipo Viena;Salchichas alemanas;Salchichas de copetín
+salchicha*3|Salchichas vegetarianas=veganas
+jamon|Jamón natural=cocido;Jamón ahumado=cocido;Pechuga de pavo en fetas=pavita fiambre
+jamoncrudo|Jamón serrano=crudo
+panceta|Panceta ahumada=bacon;Panceta salada;Panceta en fetas=bacon feteada;Panceta en cubitos
+salame|Salame milán;Salame picado grueso;Salame picado fino;Salamín;Pepperoni=salame;Fuet=salame
+mortadela|Mortadela con pistachos
+longaniza|Longaniza calabresa
+chorizocolorado|Chorizo español;Cantimpalo=chorizo
+*1|Bondiola curada=fiambre;Atún fresco=rojo;Bastones de merluza=rebozados congelados
+atun|Atún al natural=lata;Atún en aceite=lata;Atún desmenuzado=lata;Lomitos de atún=lata
+caballa|Caballa en lata;Sardinas en lata;Jurel en lata
+pescado|Brótola=pescado;Abadejo=pescado;Corvina=pescado;Gatuzo=pescado;Besugo=pescado;Surubí=pescado;Pacú=pescado;Tilapia=pescado
+merluza,pescado|Filet de merluza congelado=pescado
+salmon,pescado|Salmón rosado=pescado;Salmón blanco=pescado
+langostinos|Langostinos pelados;Langostinos congelados
+calamar|Calamar#calamarentero;Rabas=calamar aros anillos;Tubos de calamar;Chipirones=calamar
+mejillones|Mejillones pelados;Mejillones en lata
+salmonahumado|Trucha ahumada
+viandada|Picadillo de carne=lata;Viandada#viandadalata=lata
+pate|Paté de foie;Paté de campo
+molleja|Mollejas de corazón;Mollejas de cogote
+tofu|Tofu firme;Tofu ahumado
+huevo|Huevos blancos;Huevos de color;Huevos de campo
+*2|Huevos de codorniz;Yemas de huevo;Claras de huevo
+leche|Leche entera=larga vida sachet;Leche descremada=light parcialmente;Leche deslactosada=sin lactosa
+lechevegetal,leche|Leche de almendras=vegetal;Leche de soja=vegetal;Leche de avena=vegetal
+lechepolvo|Leche en polvo entera;Leche en polvo descremada
+queso|Queso cremoso=fresco;Queso muzzarella=mozzarella muzarela mozarela;Queso cuartirolo;Queso tybo=fetas barra;Queso danbo=fetas barra;Queso de máquina=fetas barra;Queso fontina;Queso gruyere;Queso emmental;Queso pategrás;Queso gouda;Queso edam;Queso holanda;Queso Mar del Plata;Queso sin lactosa;Bocconcinos=queso muzzarella mozzarella
+*2|Burrata=queso;Queso vegano
+rallado|Reggianito#reggianitosolo=queso;Queso sardo;Queso pecorino;Queso grana padano;Queso provolone;Queso en hebras=rallado
+quesocrema|Queso untable;Queso crema light
+roquefort|Roquefort#roquefortsolo=queso;Queso azul;Queso gorgonzola
+brie|Queso brie;Queso camembert
+quesocabra|Queso de cabra untable
+crema|Crema para batir=leche;Crema doble=leche;Crema light=leche;Crema sin lactosa=leche
+*2|Crema ácida;Crema vegetal;Crema chantilly
+manteca|Manteca sin sal;Manteca con sal;Manteca sin lactosa;Manteca clarificada=ghee
+yogur|Yogur natural;Yogur descremado=light;Yogur de vainilla;Yogur de frutilla;Yogur bebible;Yogur sin lactosa
+ricota|Ricota entera;Ricota magra=descremada
+arroz|Arroz largo fino=blanco;Arroz doble carolina;Arroz parboil=no se pasa;Arroz basmati;Arroz jazmín;Arroz para sushi;Arroz carnaroli#carnarolisolo=risotto;Arroz arborio=risotto
+*3|Arroz salvaje
+fideos|Moños=fideos;Penne rigate=fideos;Rigatoni=fideos;Coditos=fideos;Macarrones=fideos;Fettuccine=fideos;Linguine=fideos;Cintas al huevo=fideos;Fideos nido;Fideos caracol;Dedalitos=fideos sopa;Letritas=fideos sopa;Fideos frescos=pasta;Fideos integrales;Fideos sin TACC=gluten
+*3|Fideos instantáneos=ramen;Masa para canelones
+pastarellena|Ravioles=pasta;Ravioles de ricota=pasta;Ravioles de verdura=pasta;Ravioles de carne=pasta;Ravioles de pollo=pasta;Ñoquis=pasta papa;Agnolottis=pasta
+harina|Harina 000=tres ceros 3 ceros;Harina 00=dos ceros 2 ceros
+harinaintegral|Harina integral fina;Harina integral gruesa
+*3|Harina de arroz;Harina de almendras;Harina de avena;Harina de centeno;Harina de coco;Harina de algarroba;Harina de trigo sarraceno;Harina de mandioca=fariña;Harina de soja;Fécula de papa=almidon;Masa madre
+levadura|Levadura fresca;Levadura seca=instantanea sobre
+pan|Pan francés=miñon flautita;Baguette=pan;Pan casero;Pan de campo;Pan integral;Pan lactal integral;Pan de salvado;Pan negro;Pan de centeno;Pan de masa madre;Pan con semillas;Pan ciabatta=chapata;Pan brioche;Pan de papa;Pan de Viena;Pan de miga;Pan sin TACC=gluten;Figazas#figazassolas=pan;Pebetes=pan
+panarabe|Pan árabe integral=pita
+panrallado|Pan rallado saborizado=provenzal;Pan rallado integral;Pan rallado sin TACC=gluten
+polenta|Polenta instantánea=rapida;Polenta blanca
+quinoa|Quinoa blanca;Quinoa roja;Quinoa negra
+lentejas|Lentejas en lata;Lentejones=lentejas
+garbanzos|Garbanzos secos;Garbanzos en lata
+porotos|Porotos colorados=rojos;Porotos manteca;Porotos aduki;Porotos en lata
+arvejas|Arvejas en lata;Arvejas congeladas;Arvejas frescas
+salsa|Salsa de tomate;Puré de tomate=salsa;Tomate triturado=salsa lata;Pulpa de tomate=salsa;Salsa filetto=tomate;Salsa portuguesa=tomate;Salsa para pizza=tomate;Salsa bolognesa=tomate
+caldo|Caldo de verduras=cubito;Caldo de carne=cubito;Caldo de gallina=cubito pollo;Caldo casero
+aceitunas|Aceitunas verdes;Aceitunas descarozadas=sin carozo;Aceitunas rellenas;Aceitunas en rodajas;Aceitunas kalamata=griegas negras
+mani|Maní crudo=sin tostar;Maní tostado;Maní salado;Maní con cáscara
+nueces|Nueces peladas;Nueces con cáscara;Nueces pecán
+almendras|Almendras peladas;Almendras tostadas;Almendras fileteadas
+pasas|Pasas rubias=uva
+pickles|Pickles mixtos=encurtidos;Pepinillos=pepinos agridulces;Cebollitas en vinagre
+tomatesecos|Tomates secos en aceite
+tostadas|Tostadas integrales
+galletitasagua|Galletitas saladas=crackers;Galletitas de salvado
+papasfritas|Papas pay
+sesamo|Sésamo blanco;Sésamo negro;Sésamo integral
+mayonesa|Mayonesa light;Mayonesa casera;Mayonesa vegana
+mostaza|Mostaza de Dijon;Mostaza con miel
+ketchup|Ketchup picante;Ketchup sin azúcar=light
+soja|Salsa de soja light=sodio;Tamari=salsa soja
+vino|Vino rosado
+cerveza|Cerveza rubia;Cerveza roja;Cerveza negra;Cerveza sin alcohol
+cafe|Café molido;Café en granos;Café instantáneo=soluble;Café descafeinado;Café en cápsulas
+te|Té negro;Té verde;Té rojo
+*4|Té de manzanilla;Agua tónica
+gaseosa|Gaseosa cola=coca;Gaseosa lima limón=sprite;Gaseosa de naranja;Gaseosa de pomelo
+jugonaranja|Jugo de naranja exprimido;Jugo de naranja en caja
+licor|Licor de naranja;Licor de café;Licor de chocolate;Licor de dulce de leche
+ron|Ron blanco;Ron dorado
+conac|Coñac#conacsolo;Brandy
+oporto|Oporto#oportosolo=vino;Marsala=vino
+salsapicante|Salsa picante#salsapicantecomun=aji;Tabasco=salsa picante;Sriracha=salsa picante
+pesto|Pesto rojo
+oregano|Orégano fresco
+pimenton|Pimentón dulce;Pimentón picante
+curry|Curry suave;Curry picante
+tapasemp|Tapas de empanada para horno;Tapas de empanada para freír;Tapas de empanada de hojaldre;Tapas de empanada integrales;Tapas de empanada sin TACC=gluten
+tapatarta|Tapa de tarta criolla;Tapa de tarta de hojaldre;Tapa de tarta integral;Tapa de tarta sin TACC=gluten
+rapiditas|Rapiditas integrales;Tortillas de trigo;Tortillas de maíz=tacos
+prepizza|Prepizza integral;Pizzetas;Prepizza sin TACC=gluten
+masapizza,prepizza|Bollo de pizza=masa
+pionono|Pionono de chocolate
+azucar|Azúcar rubia;Azúcar orgánica
+miel|Miel líquida;Miel sólida
+ddl|Dulce de leche clásico;Dulce de leche colonial;Dulce de leche light;Dulce de leche sin lactosa
+membrillo|Dulce de membrillo;Dulce de batata;Dulce de batata con chocolate
+mermelada|Mermelada de frutilla;Mermelada de durazno;Mermelada de damasco;Mermelada de ciruela;Mermelada de naranja;Mermelada de higo;Mermelada de arándanos;Mermelada de frutos rojos;Mermelada light
+cacao|Cacao amargo=polvo;Cacao dulce=polvo chocolatada;Chocolate semiamargo=barra tableta;Chocolate amargo=barra tableta;Chocolate con leche=barra tableta;Cobertura de chocolate
+galletitas|Galletitas de vainilla;Galletitas de avena;Galletitas de manteca;Galletitas de miel;Galletitas rellenas
+avena|Avena arrollada;Avena instantánea
+*5|Salvado de avena
+coco|Coco en escamas
+gelatina|Gelatina de frutilla;Gelatina de cereza;Gelatina de naranja;Gelatina de limón;Gelatina light=sin azucar
+edulcorante|Stevia=edulcorante;Sucralosa=edulcorante
+vainilla|Extracto de vainilla;Chaucha de vainilla
+cereales|Copos de maíz=cereales;Arroz inflado=cereales;Cereales integrales
+granola|Granola sin azúcar
+helado|Helado de vainilla;Helado de chocolate;Helado de dulce de leche;Helado de frutilla;Helado de crema americana
+sal|Sal fina;Sal marina;Sal rosada=himalaya;Sal light=sodio
+salgruesa|Sal parrillera=entrefina
+pimienta|Pimienta negra molida;Pimienta negra en grano;Mezcla de pimientas
+*6|Pimienta rosa;Pimienta verde;Pimienta de Jamaica;Aceite de coco;Aceite de sésamo;Vinagre de arroz;Pasta de curry;Anís estrellado
+aceite|Aceite de girasol;Aceite de maíz;Aceite mezcla;Aceite de soja;Aceite de canola
+aceiteoliva|Aceite de oliva extra virgen
+grasa|Grasa vacuna#grasavacunasola;Grasa de cerdo=chancho
+vinagre|Vinagre de alcohol=blanco;Vinagre de vino=tinto
+aceto|Aceto en crema=balsamico reduccion
+tomillo|Tomillo fresco
+romero|Romero fresco
+canela|Canela molida=polvo;Canela en rama
+comino|Comino molido;Comino en grano
+nuezmoscada|Nuez moscada molida;Nuez moscada entera
+`;
+/* Nombres dobles: los usan las recetas, pero al buscar aparece cada cosa por separado. */
+const TAPADOS=new Set('zapallo,zapallito,espinaca,durazno,cuadril,asado,caballa,calamar,viandada,queso,quesofetas,fontina,reggianito,roquefort,brie,arrozcarnaroli,pastarellena,figazas,salsa,pickles,conac,oporto,salsapicante,membrillo,cacao,aceite,grasa'.split(','));
+/* Otras palabras con las que se busca un ingrediente de siempre. */
+const OTRAS='manzanaverde=granny smith;harina0000=cuatro ceros 4 ceros;cebollamorada=colorada roja;morron=aji pimiento;palta=aguacate;anana=piña;pelon=nectarin;kale=col rizada;parmesano=queso;cheddar=queso;portsalut=queso;mascarpone=queso;panceta=bacon;hamburguesa=paty;kanikama=surimi cangrejo;spaghetti=fideos;tallarines=fideos;mostacholes=fideos;tirabuzones=fideos fusilli;cabello=fideos capellini;sorrentinos=pasta;capeletis=pasta;lentejasturcas=rojas;pisingallo=pochoclo;maicena=almidon;fecula=almidon;polvohornear=royal;papasfritas=snack;tomatelata=perita pelados;galletitaschocolate=chocolinas;costillitas=ribs;champan=espumoso;pastamani=mantequilla';
 ESTANTES.forEach(function(par,e){
   par[1].split(',').forEach(function(x){
     const p=x.split(':');
-    ING[p[0]]={id:p[0],l:p[1],c:p[2]||p[1].toLowerCase(),e:e};
+    ING[p[0]]={id:p[0],l:p[1],c:p[2]||p[1].toLowerCase(),e:e,o:'',de:p[3]||''};
     if(p[3]) (VALE[p[3]]=VALE[p[3]]||[]).push(p[0]);
     ORDEN.push(p[0]);
+  });
+});
+const sinTildes=function(s){return s.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase();};
+OTRAS.split(';').forEach(function(x){ const p=x.split('='); ING[p[0]].o=p[1]; });
+VARIANTES.trim().split('\n').forEach(function(l){
+  const p=l.split('|'), q=p[0].split('*'), de=q[0]?q[0].split(','):[], e=q[1]?+q[1]:ING[de[0]].e;
+  p[1].split(';').forEach(function(x){
+    const o=x.split('='), n=o[0].split('#'), id=n[1]||sinTildes(n[0]).replace(/[^a-z0-9]/g,'');
+    ING[id]={id:id,l:n[0],c:n[0].charAt(0).toLowerCase()+n[0].slice(1),e:e,o:o[1]||'',de:de[0]||''};
+    de.forEach(function(b){ (VALE[b]=VALE[b]||[]).push(id); });
+    ORDEN.push(id);
   });
 });
 const RECETAS=RAW.trim().split('\n').map(function(l,i){
@@ -2168,7 +2389,6 @@ const ORDENES={
 };
 const $=function(id){return document.getElementById(id);};
 const hay=function(id){ return st.have.has(id)||(VALE[id]||[]).some(function(x){return st.have.has(x);}); };
-const sinTildes=function(s){return s.normalize('NFD').replace(/[̀-ͯ]/g,'').toLowerCase();};
 const enLista=function(ids){
   const a=ids.map(function(id){return ING[id].c;});
   return a.length<2?a.join(''):a.slice(0,-1).join(', ')+' y '+a[a.length-1];
@@ -2229,18 +2449,23 @@ function calcular(){
 /* ---------- Mi heladera ---------- */
 /* La lista entera no se muestra: se escribe en el buscador y con dos letras aparecen opciones. */
 const chipDe=function(id,extra){ return '<button type="button" class="chip" data-id="'+id+'"'+extra+'>'+ING[id].l+'</button>'; };
-function opciones(){
-  const q=sinTildes($('buscar').value.trim());
+/* Primero lo que empieza igual, después lo que tiene esas palabras aunque no estén seguidas ("queso muzzarella", "manzanas verdes"). */
+function buscarIng(t){
+  const q=sinTildes(t.trim()), g=[[],[],[],[],[],[],[],[],[]];
   if(q.length<2) return null;
-  const g=[[],[],[],[],[],[]];
+  const pal=q.split(/[^a-z0-9]+/).filter(function(w){return w&&!/^(de|del|la|el|con|en|o|y)$/.test(w);}).map(function(w){return w.length>4?w.replace(/e?s$/,''):w;});
   ORDEN.forEach(function(id){
-    const n=sinTildes(ING[id].l), i=n.indexOf(q);
-    if(i<0) return;
-    if(n===q){ g[0].unshift(id); return; }
-    g[(i===0?0:(/[ (]/.test(n.charAt(i-1))?2:4))+(USA.has(id)?0:1)].push(id);
+    if(TAPADOS.has(id)) return;
+    const x=ING[id], n=sinTildes(x.l), i=n.indexOf(q), todo=' '+(n+' '+sinTildes(x.o)).replace(/[^a-z0-9]+/g,' ');
+    if(n===q){ g[0].push(id); return; }
+    const comun=USA.has(id)||(TAPADOS.has(x.de)&&USA.has(x.de))?0:1;
+    if(i===0){ g[(comun?3:1)+(/^(e?s)?([^a-z0-9]|$)/.test(n.slice(q.length))?0:1)].push(id); return; }
+    const k=i>0&&/[ (]/.test(n.charAt(i-1))?5:pal.length&&pal.every(function(w){return todo.indexOf(' '+w)>=0;})?7:i>0?8:-1;
+    if(k>=0) g[k+(k===5?comun:0)].push(id);
   });
-  return [].concat.apply([],g).slice(0,8);
+  return [].concat.apply([],g);
 }
+function opciones(){ const o=buscarIng($('buscar').value); return o&&o.slice(0,20); }
 function pintarOpciones(){
   const o=opciones();
   $('opciones').hidden=!o||!o.length;
@@ -2742,10 +2967,8 @@ function pintarPasos(){
   $('p-mas').hidden=bor.pasos.length>=30;
 }
 function opcionesP(){
-  const q=sinTildes($('p-ing').value.trim()), ya=bor.ing.map(function(x){return x[0];});
-  if(q.length<2||ya.length>=40) return null;
-  const pos=function(id){ return sinTildes(ING[id].l).indexOf(q); };
-  return ORDEN.filter(function(id){return ya.indexOf(id)<0&&pos(id)>=0;}).sort(function(a,b){return (pos(a)>0)-(pos(b)>0)||(USA.has(b)-USA.has(a))||ING[a].l.length-ING[b].l.length;}).slice(0,8);
+  const o=buscarIng($('p-ing').value), ya=bor.ing.map(function(x){return x[0];});
+  return !o||ya.length>=40?null:o.filter(function(id){return ya.indexOf(id)<0;}).slice(0,20);
 }
 function pintarOpP(){ const o=opcionesP(); $('p-op').hidden=!o||!o.length; $('p-sin').hidden=!o||o.length>0; $('p-op').innerHTML=(o||[]).map(function(id){return chipDe(id,'');}).join(''); }
 function leerForm(){
