@@ -2707,8 +2707,12 @@ const leerAlgo=function(t){
 };
 const juntarAlgo=function(a){ return a.map(function(x){ const n=x[0].trim().replace(/[.,;\s]+$/,''), q=x[1].replace(/[()]/g,'').trim(); return n+(n&&q?' ('+q+')':''); }).filter(Boolean).join(', '); };
 const borNuevo=function(){ return {id:null,n:'',t:'',porc:'',d:false,ing:[],algo:[['','']],pasos:['',''],foto:'',vieja:''}; };
-const guardarBor=function(){ pone(CLAVE_BOR,bor); };
+/* Se guarda mientras se escribe, y en el momento si la página se cierra o se recarga. */
+let guardaT=0;
+const guardarBor=function(){ clearTimeout(guardaT); guardaT=0; if(bor) pone(CLAVE_BOR,bor); };
+const guardarPronto=function(){ clearTimeout(guardaT); guardaT=setTimeout(guardarBor,300); };
 function pintarPublicar(){
+  if(!S.nombre&&!S.lista&&lee(CLAVE_SES)){ $('vista-publicar').innerHTML='<h2 id="t-pub" tabindex="-1">Publicá tu receta</h2><p class="bajada">Cargando…</p>'; return; }
   if(!S.ses||!S.nombre){
     $('vista-publicar').innerHTML='<h2 id="t-pub" tabindex="-1">Publicá tu receta</h2><p class="bajada">Primero entrá con tu mail. Es para que después puedas editarla o borrarla.</p><button type="button" class="m-b1" id="p-entrar">Entrar con tu mail</button>'; return;
   }
@@ -2864,7 +2868,11 @@ function enlazarC(){
     else if(li&&e.target.matches('[data-cant]')) bor.ing[li.dataset.k][1]=e.target.value;
     else if(li&&e.target.matches('textarea')) bor.pasos[li.dataset.k]=e.target.value;
     else if(!li&&e.target.type!=='file') leerForm();
+    guardarPronto();
   });
+  const yaMismo=function(){ if(guardaT) guardarBor(); };
+  window.addEventListener('pagehide',yaMismo);
+  document.addEventListener('visibilitychange',yaMismo);
   V.addEventListener('change',function(e){
     if(e.target.id==='p-foto') return cargarFoto(e.target.files[0]);
     if(e.target.matches('[data-op]')) bor.ing[e.target.closest('li').dataset.k][2]=e.target.checked?1:0;
@@ -2924,7 +2932,9 @@ async function arrancarC(){
   S.ses=lee(CLAVE_SES);
   const w=lee(CLAVE_ESP);
   try{ await quienSoy(); }catch(e){}
+  S.lista=true;
   const v=document.body.dataset.vista;
+  if(!S.ses&&v==='publicar') pintarPublicar();
   if(S.ses){ if(vistaC(location.hash)&&v!=='legal') pintarC(v); if(abierta&&S.res[claveRes(abierta)]) repintarRes(abierta); }
   /* Si el celular recargó la página mientras buscaba el código en el mail, vuelve a pedirlo. */
   else if(w&&Date.now()-w.d<15*60000) pintarEntrar('codigo');
