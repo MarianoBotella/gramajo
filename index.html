@@ -757,6 +757,8 @@ textarea{font:inherit}
 #c-yo .btn.chico{display:inline-flex;min-height:36px;margin-left:16px;font-size:15px}
 #c-yo>.btn.chico:first-child{margin-left:0}
 .m-b1:disabled,.btn:disabled{opacity:.6;cursor:default}
+.c-algo{margin-bottom:14px}
+@media (min-width:940px){.c-ings.c-algo li{grid-template-columns:minmax(0,1fr) 210px 40px}.c-ings.c-algo .c-x{grid-column:3}}
 </style>
 <link rel="preconnect" href="https://fnvkielaqgjnwedzwrve.supabase.co" crossorigin>
 </head>
@@ -933,7 +935,7 @@ textarea{font:inherit}
 
 /* Estantes: id:Nombre:nombre corto (el corto es opcional) */
 const ESTANTES=[
-['Verduras y frutas','papa:Papa,batata:Batata,cebolla:Cebolla,ajo:Ajo,tomate:Tomate,zanahoria:Zanahoria,zapallo:Zapallo o calabaza:zapallo,zapallito:Zapallito o zucchini:zapallito,berenjena:Berenjena,morron:Morrón,lechuga:Lechuga,rucula:Rúcula,espinaca:Espinaca o acelga:espinaca,repollo:Repollo,coliflor:Coliflor,brocoli:Brócoli,chaucha:Chauchas,choclo:Choclo,remolacha:Remolacha,pepino:Pepino,apio:Apio,champi:Champiñones,verdeo:Cebolla de verdeo:verdeo,puerro:Puerro,perejil:Perejil,albahaca:Albahaca,palta:Palta,limon:Limón,naranja:Naranja,manzana:Manzana,banana:Banana,pera:Pera,durazno:Durazno fresco o en lata:durazno,frutilla:Frutillas,cebollamorada:Cebolla morada::cebolla,echalote:Echalote,tomatecherry:Tomates cherry::tomate,tomateperita:Tomate perita::tomate,papines:Papines::papa,mandioca:Mandioca,anco:Zapallo anco::zapallo,cabutia:Zapallo cabutia::zapallo,aji:Ají picante,radicheta:Radicheta,achicoria:Achicoria,escarola:Escarola,endivia:Endivias,berro:Berro,kale:Kale,akusay:Akusay,pakchoi:Pak choi,repollocolorado:Repollo colorado::repollo,bruselas:Repollitos de Bruselas,esparragos:Espárragos,alcaucil:Alcauciles,hinojo:Hinojo,nabo:Nabo,rabanito:Rabanitos,habas:Habas,brotes:Brotes de soja,jengibre:Jengibre,portobello:Portobellos::champi,girgolas:Gírgolas::champi,cilantro:Cilantro,menta:Menta,ciboulette:Ciboulette,eneldo:Eneldo,mandarina:Mandarina,pomelo:Pomelo,lima:Lima,uva:Uvas,kiwi:Kiwi,anana:Ananá,melon:Melón,sandia:Sandía,ciruela:Ciruelas,damasco:Damascos,cereza:Cerezas,arandanos:Arándanos,frambuesa:Frambuesas,moras:Moras,mango:Mango,maracuya:Maracuyá,higos:Higos,granada:Granada,mamon:Mamón o papaya,pelon:Pelones,caqui:Caqui,platano:Plátano,frutosrojos:Frutos rojos congelados'],
+['Verduras y frutas','papa:Papa,batata:Batata,cebolla:Cebolla,ajo:Ajo,tomate:Tomate,zanahoria:Zanahoria,zapallo:Zapallo o calabaza:zapallo,zapallito:Zapallito o zucchini:zapallito,berenjena:Berenjena,morron:Morrón,lechuga:Lechuga,rucula:Rúcula,espinaca:Espinaca o acelga:espinaca,repollo:Repollo,coliflor:Coliflor,brocoli:Brócoli,chaucha:Chauchas,choclo:Choclo,remolacha:Remolacha,pepino:Pepino,apio:Apio,champi:Champiñones,verdeo:Cebolla de verdeo:verdeo,puerro:Puerro,perejil:Perejil,albahaca:Albahaca,palta:Palta,limon:Limón,naranja:Naranja,manzana:Manzana,banana:Banana,pera:Pera,durazno:Durazno fresco o en lata:durazno,frutilla:Frutillas,manzanaverde:Manzana verde::manzana,cebollamorada:Cebolla morada::cebolla,echalote:Echalote,tomatecherry:Tomates cherry::tomate,tomateperita:Tomate perita::tomate,papines:Papines::papa,mandioca:Mandioca,anco:Zapallo anco::zapallo,cabutia:Zapallo cabutia::zapallo,aji:Ají picante,radicheta:Radicheta,achicoria:Achicoria,escarola:Escarola,endivia:Endivias,berro:Berro,kale:Kale,akusay:Akusay,pakchoi:Pak choi,repollocolorado:Repollo colorado::repollo,bruselas:Repollitos de Bruselas,esparragos:Espárragos,alcaucil:Alcauciles,hinojo:Hinojo,nabo:Nabo,rabanito:Rabanitos,habas:Habas,brotes:Brotes de soja,jengibre:Jengibre,portobello:Portobellos::champi,girgolas:Gírgolas::champi,cilantro:Cilantro,menta:Menta,ciboulette:Ciboulette,eneldo:Eneldo,mandarina:Mandarina,pomelo:Pomelo,lima:Lima,uva:Uvas,kiwi:Kiwi,anana:Ananá,melon:Melón,sandia:Sandía,ciruela:Ciruelas,damasco:Damascos,cereza:Cerezas,arandanos:Arándanos,frambuesa:Frambuesas,moras:Moras,mango:Mango,maracuya:Maracuyá,higos:Higos,granada:Granada,mamon:Mamón o papaya,pelon:Pelones,caqui:Caqui,platano:Plátano,frutosrojos:Frutos rojos congelados'],
 ['Carnes y pescado','picada:Carne picada,nalga:Carne para milanesa,bife:Carne en bifes o trozos:carne,asado:Asado o costillas:asado,hamburguesa:Hamburguesas,pollo:Pollo,cerdo:Cerdo,chorizo:Chorizo,morcilla:Morcilla,salchicha:Salchichas,jamon:Jamón cocido:jamón,panceta:Panceta,salame:Salame,atun:Atún en lata:atún,caballa:Caballa o sardinas en lata:caballa,pescado:Filet de pescado:pescado,langostinos:Langostinos,vacio:Vacío::asado,matambre:Matambre::asado,entrana:Entraña::asado,tapaasado:Tapa de asado::asado,tiraasado:Tira de asado::asado,lomo:Lomo::bife,bifechorizo:Bife de chorizo::bife,ojobife:Ojo de bife::bife,cuadril:Cuadril o colita de cuadril::bife,peceto:Peceto::bife,churrasco:Churrascos::bife,osobuco:Osobuco::bife,roastbeef:Roast beef::bife,paleta:Paleta vacuna::bife,falda:Falda::bife,nalgacorte:Nalga::nalga,bolalomo:Bola de lomo::nalga,cuadrada:Cuadrada::nalga,molleja:Mollejas,chinchulin:Chinchulines,rinon:Riñones,higado:Hígado,lengua:Lengua,mondongo:Mondongo,pechuga:Pechuga de pollo::pollo,suprema:Supremas::pollo,patamuslo:Pata y muslo::pollo,alitas:Alitas de pollo::pollo,bondiola:Bondiola::cerdo,carre:Carré de cerdo::cerdo,costillitas:Costillitas de cerdo::cerdo,pechito:Pechito de cerdo::cerdo,solomillo:Solomillo::cerdo,matambrito:Matambrito de cerdo::cerdo,cordero:Cordero::asado,conejo:Conejo,pavo:Pavo::pollo,pato:Pato,jamoncrudo:Jamón crudo,paletacocida:Paleta cocida::jamon,mortadela:Mortadela,lomitoahumado:Lomito ahumado,parrillera:Salchicha parrillera,longaniza:Longaniza,chorizocolorado:Chorizo colorado,leberwurst:Leberwurst,pate:Paté,viandada:Picadillo o viandada,merluza:Merluza::pescado,salmon:Salmón::pescado,trucha:Trucha::pescado,lenguado:Lenguado::pescado,pejerrey:Pejerrey::pescado,calamar:Calamares o rabas,mejillones:Mejillones,camarones:Camarones::langostinos,pulpo:Pulpo,kanikama:Kanikama,anchoas:Anchoas,salmonahumado:Salmón ahumado,tofu:Tofu,sojatexturizada:Soja texturizada,seitan:Seitán'],
 ['Lácteos y huevos','huevo:Huevos,leche:Leche,queso:Queso cremoso o muzzarella:queso,rallado:Queso rallado,quesocrema:Queso crema,roquefort:Roquefort o queso azul:roquefort,provoleta:Provoleta,crema:Crema de leche:crema,manteca:Manteca,yogur:Yogur,ricota:Ricota,quesofetas:Queso en fetas (tybo o danbo)::queso,portsalut:Port salut::queso,cheddar:Cheddar::queso,fontina:Fontina o gruyere::queso,reggianito:Reggianito o sardo::rallado,parmesano:Parmesano::rallado,quesocabra:Queso de cabra,brie:Brie o camembert,feta:Queso feta,mascarpone:Mascarpone,yogurgriego:Yogur griego::yogur,margarina:Margarina::manteca,lechepolvo:Leche en polvo,lechevegetal:Leche vegetal::leche,lechechocolatada:Leche chocolatada'],
 ['Alacena','arroz:Arroz,fideos:Fideos,pastarellena:Ravioles o ñoquis comprados:ravioles,harina:Harina,levadura:Levadura,fecula:Fécula de mandioca,pan:Pan,panrallado:Pan rallado,polenta:Polenta,quinoa:Quinoa,lentejas:Lentejas,garbanzos:Garbanzos,porotos:Porotos,arvejas:Arvejas,palmitos:Palmitos,salsa:Salsa o puré de tomate:salsa de tomate,caldo:Caldo,aceitunas:Aceitunas,pisingallo:Maíz pisingallo,mani:Maní,nueces:Nueces,arrozintegral:Arroz integral::arroz,arrozyamani:Arroz yamaní::arroz,arrozcarnaroli:Arroz carnaroli o arborio::arroz,spaghetti:Spaghetti::fideos,tallarines:Tallarines::fideos,mostacholes:Mostacholes::fideos,tirabuzones:Tirabuzones::fideos,cabello:Cabello de ángel::fideos,municiones:Fideos de sopa::fideos,fideosarroz:Fideos de arroz,lasagna:Masa de lasaña,sorrentinos:Sorrentinos::pastarellena,capeletis:Capeletis::pastarellena,harinaintegral:Harina integral,leudante:Harina leudante::harina,harinamaiz:Harina de maíz,harinagarbanzo:Harina de garbanzo,premezcla:Premezcla sin TACC,semola:Sémola,polvohornear:Polvo de hornear,bicarbonato:Bicarbonato,cuscus:Cuscús,burgol:Trigo burgol,cebada:Cebada perlada,porotosnegros:Porotos negros::porotos,alubias:Porotos alubia::porotos,pallares:Porotos pallares::porotos,lentejasturcas:Lentejas turcas::lentejas,arvejaspartidas:Arvejas partidas,tomatelata:Tomates en lata::salsa,extracto:Extracto de tomate,choclolata:Choclo en lata::choclo,jardinera:Jardinera en lata,champilata:Champiñones en lata::champi,morronlata:Morrones en lata::morron,pickles:Pickles o pepinillos,alcaparras:Alcaparras,tomatesecos:Tomates secos,hongossecos:Hongos secos,aceitunasnegras:Aceitunas negras::aceitunas,panlactal:Pan lactal o de molde::pan,panhamburguesa:Pan de hamburguesa::pan,panpancho:Pan de pancho::pan,figazas:Figazas o pebetes::pan,panarabe:Pan árabe o pita,tostadas:Tostadas de mesa,grisines:Grisines,galletitasagua:Galletitas de agua,galletasarroz:Galletas de arroz,rebozador:Rebozador::panrallado,panko:Panko::panrallado,papasfritas:Papas fritas de paquete,nachos:Nachos,almendras:Almendras,castanas:Castañas de cajú,pistachos:Pistachos,avellanas:Avellanas,mixfrutos:Mix de frutos secos,pasas:Pasas de uva,ciruelaspasas:Ciruelas pasas,datiles:Dátiles,orejones:Orejones de durazno,sesamo:Sésamo,girasol:Semillas de girasol,chia:Semillas de chía,lino:Semillas de lino,semillaszapallo:Semillas de zapallo,pastamani:Pasta de maní,tahini:Tahini,lechecoco:Leche de coco'],
@@ -2698,28 +2700,38 @@ async function pasoEntrar(){
 }
 
 /* Publicar. El borrador queda en el navegador hasta que se publica. */
-const borNuevo=function(){ return {id:null,n:'',t:'',porc:'',d:false,ing:[],alacena:'',pasos:['',''],foto:'',vieja:''}; };
+/* Lo que no está en la lista: filas de nombre y cantidad. En la base va como un solo texto: "canela (1 pizca), ron (2 cucharadas)". */
+const leerAlgo=function(t){
+  const a=String(t||'').split(/,\s*(?![^()]*\))/).filter(function(x){return x.trim();}).map(function(x){ const m=x.trim().match(/^(.+?)\s*\(([^()]*)\)$/); return m?[m[1],m[2]]:[x.trim(),'']; });
+  return a.length?a:[['','']];
+};
+const juntarAlgo=function(a){ return a.map(function(x){ const n=x[0].trim().replace(/[.,;\s]+$/,''), q=x[1].replace(/[()]/g,'').trim(); return n+(n&&q?' ('+q+')':''); }).filter(Boolean).join(', '); };
+const borNuevo=function(){ return {id:null,n:'',t:'',porc:'',d:false,ing:[],algo:[['','']],pasos:['',''],foto:'',vieja:''}; };
 const guardarBor=function(){ pone(CLAVE_BOR,bor); };
 function pintarPublicar(){
   if(!S.ses||!S.nombre){
     $('vista-publicar').innerHTML='<h2 id="t-pub" tabindex="-1">Publicá tu receta</h2><p class="bajada">Primero entrá con tu mail. Es para que después puedas editarla o borrarla.</p><button type="button" class="m-b1" id="p-entrar">Entrar con tu mail</button>'; return;
   }
-  if(!bor){ const g=lee(CLAVE_BOR); bor=g&&Array.isArray(g.ing)&&Array.isArray(g.pasos)?Object.assign(borNuevo(),g,{ing:g.ing.filter(function(x){return es(x[0]);})}):borNuevo(); }
+  if(!bor){ const g=lee(CLAVE_BOR); bor=g&&Array.isArray(g.ing)&&Array.isArray(g.pasos)?Object.assign(borNuevo(),g,{ing:g.ing.filter(function(x){return es(x[0]);}),algo:Array.isArray(g.algo)&&g.algo.length?g.algo:leerAlgo(g.alacena)}):borNuevo(); }
   const f=bor.foto||(bor.vieja?SB+'/storage/v1/object/public/fotos/'+bor.vieja:'');
   $('vista-publicar').innerHTML='<h2 id="t-pub" tabindex="-1">'+(bor.id?'Editá tu receta':'Publicá tu receta')+'</h2><p class="bajada">Escribila como se la contarías a alguien que la va a hacer hoy.</p><form id="c-form" novalidate>'
   +'<div class="c-campo"><label for="p-n">Nombre</label><input class="c-in" id="p-n" maxlength="70" placeholder="Guiso de los domingos" value="'+esc(bor.n)+'"><p class="c-err" id="e-n"></p></div>'
   +'<div class="c-campo"><span class="c-rot">Foto</span><p class="c-ayuda">Sacada con el celular está perfecta. Que se vea el plato y que sea tuya.</p><label class="c-foto'+(f?' hay':'')+'" id="c-foto"'+(f?' style="background-image:url('+esc(f)+')"':'')+'><span>'+(f?'Cambiar foto':'Elegir una foto')+'</span><input class="solo-lector" type="file" accept="image/*" id="p-foto"></label><p class="c-err" id="e-foto" role="status"></p></div>'
   +'<div class="c-dos"><div class="c-campo"><label for="p-t">Minutos</label><input class="c-in" id="p-t" type="number" inputmode="numeric" min="1" max="1440" placeholder="40" value="'+esc(bor.t)+'"><p class="c-err" id="e-t"></p></div><div class="c-campo"><label for="p-porc">Porciones</label><input class="c-in" id="p-porc" type="number" inputmode="numeric" min="1" max="50" placeholder="4" value="'+esc(bor.porc)+'"><p class="c-err" id="e-porc"></p></div></div>'
   +'<div class="c-campo"><label for="p-ing">Ingredientes</label><p class="c-ayuda">Se eligen de la lista de Gramajo. Así tu receta le aparece a quien los tenga.</p><div class="busca"><input type="search" id="p-ing" placeholder="Escribí un ingrediente" autocomplete="off"></div><div class="chips opciones" id="p-op" role="group" aria-label="Opciones" hidden></div><p class="vacio" id="p-sin" hidden>Ese no está en la lista. Anotalo abajo, en “Algo más”.</p><ul class="c-ings" id="p-ings"></ul><p class="c-err" id="e-ing"></p></div>'
-  +'<div class="c-campo"><label for="p-al">Algo más</label><p class="c-ayuda">Lo que no encontraste en la lista. Sal, aceite, pimienta y agua se dan por hechos.</p><input class="c-in" id="p-al" maxlength="160" placeholder="Polvo de hornear, esencia de vainilla" value="'+esc(bor.alacena)+'"></div>'
+  +'<fieldset class="c-campo"><legend>Algo más</legend><p class="c-ayuda">Lo que no encontraste en la lista. Sal, aceite, pimienta y agua se dan por hechos.</p><ul class="c-ings c-algo" id="p-algo"></ul><button type="button" class="btn chico" id="p-otra">Agregar otra cosa</button><p class="c-err" id="e-al"></p></fieldset>'
   +'<fieldset class="c-campo"><legend>Paso a paso</legend><ol class="c-pasos" id="p-pasos"></ol><button type="button" class="btn chico" id="p-mas">Agregar un paso</button><p class="c-err" id="e-pasos"></p></fieldset>'
   +'<label class="c-tilde"><input type="checkbox" id="p-d"'+(bor.d?' checked':'')+'><span>Es un postre o algo dulce</span></label>'
   +'<label class="c-tilde"><input type="checkbox" id="p-ok"><span>La receta y la foto son mías o tengo permiso para usarlas, y acepto los <a href="#terminos">términos</a> y la <a href="#privacidad">política de privacidad</a>.</span></label><p class="c-err" id="e-ok"></p>'
   +'<p class="c-err" id="e-todo" role="alert"></p><button type="submit" class="m-b1" style="margin-top:12px">'+(bor.id?'Guardar cambios':'Publicar')+'</button><button type="button" class="btn chico" id="p-cero" style="margin-left:18px">'+(bor.id?'Cancelar':'Empezar de nuevo')+'</button></form>';
-  pintarIngs(); pintarPasos();
+  pintarIngs(); pintarAlgo(); pintarPasos();
 }
 function pintarIngs(){
   $('p-ings').innerHTML=bor.ing.map(function(x,k){ const l=ING[x[0]].l; return '<li data-k="'+k+'"><b>'+l+'</b><button type="button" class="c-x" data-quita aria-label="Sacar '+l+'">×</button><input class="c-in" data-cant maxlength="40" placeholder="Cantidad" aria-label="Cantidad de '+l+'" value="'+esc(x[1])+'"><label><input type="checkbox" data-op'+(x[2]?' checked':'')+'>Es opcional</label></li>'; }).join('');
+}
+function pintarAlgo(){
+  $('p-algo').innerHTML=bor.algo.map(function(x,k){ return '<li data-k="'+k+'"><input class="c-in" data-nom maxlength="60" placeholder="Qué es" aria-label="Qué es, renglón '+(k+1)+'" value="'+esc(x[0])+'"><button type="button" class="c-x" data-quita aria-label="Sacar el renglón '+(k+1)+'"'+(bor.algo.length<2?' hidden':'')+'>×</button><input class="c-in" data-cant maxlength="40" placeholder="Cantidad" aria-label="Cantidad, renglón '+(k+1)+'" value="'+esc(x[1])+'"></li>'; }).join('');
+  $('p-otra').hidden=bor.algo.length>=12;
 }
 function pintarPasos(){
   $('p-pasos').innerHTML=bor.pasos.map(function(p,k){ return '<li data-k="'+k+'"><textarea class="c-in" maxlength="600" aria-label="Paso '+(k+1)+'">'+esc(p)+'</textarea><button type="button" class="c-x" data-quita aria-label="Sacar el paso '+(k+1)+'"'+(bor.pasos.length<2?' hidden':'')+'>×</button></li>'; }).join('');
@@ -2734,7 +2746,7 @@ function opcionesP(){
 function pintarOpP(){ const o=opcionesP(); $('p-op').hidden=!o||!o.length; $('p-sin').hidden=!o||o.length>0; $('p-op').innerHTML=(o||[]).map(function(id){return chipDe(id,'');}).join(''); }
 function leerForm(){
   if(!$('p-n')) return;
-  bor.n=$('p-n').value.trim(); bor.t=$('p-t').value; bor.porc=$('p-porc').value; bor.alacena=$('p-al').value.trim().replace(/\.+$/,''); bor.d=$('p-d').checked;
+  bor.n=$('p-n').value.trim(); bor.t=$('p-t').value; bor.porc=$('p-porc').value; bor.d=$('p-d').checked;
 }
 /* La foto se achica y se pasa a JPG antes de subirla; de paso se van los datos de ubicación. */
 function recorte(im,w,h,q){
@@ -2766,16 +2778,16 @@ async function subirFoto(d){
 const tirarFotos=function(fs){ fs=fs.filter(Boolean); return fs.length?pedir('/storage/v1/object/fotos',{m:'DELETE',json:{prefixes:fs.concat(fs.map(function(f){return f.replace(/\.jpg$/,'c.jpg');}))}}).catch(function(){}):Promise.resolve(); };
 function publicar(b){
   leerForm(); guardarBor();
-  const t=+bor.t, po=+bor.porc, pasos=bor.pasos.map(function(p){return p.trim();}).filter(Boolean), err={
+  const t=+bor.t, po=+bor.porc, algo=juntarAlgo(bor.algo), pasos=bor.pasos.map(function(p){return p.trim();}).filter(Boolean), err={
     n:bor.n.length<3?'Ponele un nombre.':'', foto:bor.foto||bor.vieja?'':'Falta la foto.', t:t>=1&&t<=1440&&t%1===0?'':'¿Cuántos minutos lleva?', porc:po>=1&&po<=50&&po%1===0?'':'¿Para cuántos es?',
-    ing:bor.ing.some(function(x){return !x[2];})?'':'Agregá al menos un ingrediente que no sea opcional.', pasos:pasos.length?'':'Contá cómo se hace.', ok:$('p-ok').checked?'':'Falta que aceptes esto para publicar.'};
+    ing:bor.ing.some(function(x){return !x[2];})?'':'Agregá al menos un ingrediente que no sea opcional.', al:bor.algo.some(function(x){return x[1].trim()&&!x[0].trim();})?'Hay una cantidad sin nombre. ¿De qué es?':algo.length>160?'Es demasiado largo. Acortá algún nombre o cantidad.':'', pasos:pasos.length?'':'Contá cómo se hace.', ok:$('p-ok').checked?'':'Falta que aceptes esto para publicar.'};
   let primero=null;
   Object.keys(err).forEach(function(k){ $('e-'+k).textContent=err[k]; if(err[k]&&!primero) primero=k; });
   $('e-todo').textContent=primero?'Falta completar algo. Está marcado arriba.':'';
-  if(primero){ $({n:'p-n',foto:'p-foto',t:'p-t',porc:'p-porc',ing:'p-ing',ok:'p-ok'}[primero]||'p-mas').focus(); return; }
+  if(primero){ (primero==='al'?$('p-algo').querySelector('input'):$({n:'p-n',foto:'p-foto',t:'p-t',porc:'p-porc',ing:'p-ing',ok:'p-ok'}[primero]||'p-mas')).focus(); return; }
   conCuenta(function(){ return guardando(b,bor.id?'Guardando…':'Publicando…',async function(){
     const nueva=bor.foto?await subirFoto(bor.foto):'';
-    const o={nombre:bor.n,minutos:t,porciones:po,dulce:bor.d,ingredientes:bor.ing.map(function(x){return [x[0],String(x[1]||'').trim(),x[2]?1:0];}),alacena:bor.alacena,pasos:pasos,foto:nueva||bor.vieja};
+    const o={nombre:bor.n,minutos:t,porciones:po,dulce:bor.d,ingredientes:bor.ing.map(function(x){return [x[0],String(x[1]||'').trim(),x[2]?1:0];}),alacena:algo,pasos:pasos,foto:nueva||bor.vieja};
     let v;
     try{ v=await pedir('/rest/v1/recetas?select=*,perfiles(nombre)'+(bor.id?'&id=eq.'+bor.id:''),{m:bor.id?'PATCH':'POST',json:o,vuelve:true}); if(!v||!v.length) throw new Error('nada'); }
     catch(e){ if(nueva) tirarFotos([nueva]); throw e; }
@@ -2848,7 +2860,8 @@ function enlazarC(){
   V.addEventListener('input',function(e){
     const li=e.target.closest('li');
     if(e.target.id==='p-ing') return pintarOpP();
-    if(li&&e.target.matches('[data-cant]')) bor.ing[li.dataset.k][1]=e.target.value;
+    if(li&&li.closest('#p-algo')) bor.algo[li.dataset.k][e.target.matches('[data-cant]')?1:0]=e.target.value;
+    else if(li&&e.target.matches('[data-cant]')) bor.ing[li.dataset.k][1]=e.target.value;
     else if(li&&e.target.matches('textarea')) bor.pasos[li.dataset.k]=e.target.value;
     else if(!li&&e.target.type!=='file') leerForm();
   });
@@ -2863,7 +2876,9 @@ function enlazarC(){
     if(e.target.id==='p-entrar') conCuenta(function(){ if(document.body.dataset.vista==='publicar'){ pintarPublicar(); $('p-n').focus(); } });
     if(e.target.id==='p-cero'){ const ed=bor.id; if(!ed&&!seguro(e.target)) return; bor=null; pone(CLAVE_BOR,null); if(ed) location.hash='#comunidad'; else{ pintarPublicar(); $('p-n').focus(); } }
     if(c){ bor.ing.push([c.dataset.id,'',0]); $('p-ing').value=''; pintarOpP(); pintarIngs(); guardarBor(); $('p-ings').lastElementChild.querySelector('[data-cant]').focus(); }
-    if(q){ const li=q.closest('li'), pasos=!!q.closest('#p-pasos'); (pasos?bor.pasos:bor.ing).splice(li.dataset.k,1); if(pasos) pintarPasos(); else pintarIngs(); guardarBor(); $(pasos?'p-mas':'p-ing').focus(); }
+    if(q&&q.closest('#p-algo')){ bor.algo.splice(q.closest('li').dataset.k,1); pintarAlgo(); guardarBor(); $('p-otra').focus(); }
+    else if(q){ const li=q.closest('li'), pasos=!!q.closest('#p-pasos'); (pasos?bor.pasos:bor.ing).splice(li.dataset.k,1); if(pasos) pintarPasos(); else pintarIngs(); guardarBor(); $(pasos?'p-mas':'p-ing').focus(); }
+    if(e.target.id==='p-otra'){ bor.algo.push(['','']); pintarAlgo(); $('p-algo').lastElementChild.querySelector('input').focus(); }
     if(e.target.id==='p-mas'){ bor.pasos.push(''); pintarPasos(); $('p-pasos').lastElementChild.querySelector('textarea').focus(); }
   });
   $('f-pag').addEventListener('change',function(e){ if(e.target.name!=='e') return; const n=+e.target.value; $('res-form').dataset.e=n; $('res-form').querySelectorAll('label').forEach(function(l){ const i=l.querySelector('input'); if(i) l.classList.toggle('on',+i.value<=n); }); $('res-err').textContent=''; });
@@ -2888,7 +2903,7 @@ function enlazarC(){
     if(d.den||'denr' in d) conCuenta(function(){ return guardando(b,'Mandando…',async function(){
       await denunciar(d.den?{resena_id:+d.den}:{receta_id:r.id}); S.den[d.den?'r'+d.den:r.c]=1; panel=null; repintarRes(r,true);
     },'res-mal'); });
-    if('editar' in d){ const o=cruda(r); bor=Object.assign(borNuevo(),{id:o.id,n:o.nombre,t:o.minutos,porc:o.porciones,d:o.dulce,ing:o.ingredientes.filter(function(x){return es(x[0]);}).map(function(x){return x.slice();}),alacena:o.alacena,pasos:o.pasos.slice(),vieja:o.foto}); location.hash='#publicar'; }
+    if('editar' in d){ const o=cruda(r); bor=Object.assign(borNuevo(),{id:o.id,n:o.nombre,t:o.minutos,porc:o.porciones,d:o.dulce,ing:o.ingredientes.filter(function(x){return es(x[0]);}).map(function(x){return x.slice();}),algo:leerAlgo(o.alacena),pasos:o.pasos.slice(),vieja:o.foto}); location.hash='#publicar'; }
     if('sacar' in d&&seguro(b)) guardando(b,'Borrando…',async function(){ await borrarReceta(r); avisoC='Receta borrada.'; location.hash='#comunidad'; },'res-mal');
   });
   $('vista-moderar').addEventListener('click',function(e){
